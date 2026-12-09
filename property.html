@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة الضريبة العقارية — أحمد علام</title>
+<meta name="description" content="احسب الضريبة العقارية على العقارات المبنية: ١٠٪ من القيمة الإيجارية السنوية بعد استبعاد ٣٠٪ سكني أو ٣٢٪ غير سكني، مع إعفاء السكن الخاص.">
+<meta name="theme-color" content="#0d2b45">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="canonical" href="https://ashrafezz473-alt.github.io/property.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أحمد علام — حاسبات ضريبية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة الضريبة العقارية — أحمد علام">
+<meta property="og:description" content="احسب الضريبة العقارية على العقارات المبنية: ١٠٪ من القيمة الإيجارية السنوية بعد استبعاد ٣٠٪ سكني أو ٣٢٪ غير سكني، مع إعفاء السكن الخاص.">
+<meta property="og:url" content="https://ashrafezz473-alt.github.io/property.html">
+<meta property="og:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد علام — محاسب ضرائب — حاسبات ضريبية استرشادية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة الضريبة العقارية — أحمد علام">
+<meta name="twitter:description" content="احسب الضريبة العقارية على العقارات المبنية: ١٠٪ من القيمة الإيجارية السنوية بعد استبعاد ٣٠٪ سكني أو ٣٢٪ غير سكني، مع إعفاء السكن الخاص.">
+<meta name="twitter:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <svg class="mono" viewBox="0 0 64 64" role="img" aria-label="شعار أحمد علام"><rect width="64" height="64" rx="14" fill="#0d2b45"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#b98b2f" stroke-width="1.2" opacity=".55"/><path d="M17 47 L26.5 19 L36 47" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47 L37.5 19 L47 47" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.6 37.5 H31.4" stroke="#c9a45c" stroke-width="2.2" stroke-linecap="round"/><path d="M32.6 37.5 H42.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="brand-text"><strong>أحمد علام</strong><small>محاسب ضرائب</small></span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./incometax.html">ضريبة الدخل</a>
+      <a href="./simplified.html">الضريبة المبسطة</a>
+      <a href="./penalty.html">مقابل التأخير</a>
+      <a href="./property.html" aria-current="page">العقارية</a>
+      <a href="./stamp.html">الدمغة</a>
+      <a href="./guides.html">أدلة</a>
+      <a href="./contact.html">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">قانون ١٩٦ لسنة ٢٠٠٨ بعد تعديل القانون ٣ لسنة ٢٠٢٦ (العمل من ٣ أبريل ٢٠٢٦)</span>
+    <h1>حاسبة الضريبة العقارية</h1>
+    <p class="lead">اكتب القيمة الإيجارية السنوية للوحدة، واختار نوعها وحالتها، والحاسبة تطلع لك الضريبة السنوية بعد الاستبعاد والإعفاء.</p>
+  </div>
+
+  <form class="calc" id="property-form" novalidate>
+    <div class="field">
+      <label for="rental">القيمة الإيجارية السنوية (بالجنيه)
+        <span class="hint">القيمة التي تقدّرها لجان الحصر والتقدير للمصلحة، أو القيمة الإيجارية التعاقدية للوحدة.</span>
+      </label>
+      <input type="number" id="rental" inputmode="numeric" min="0" step="1000" placeholder="مثال: 36000" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="kind">نوع الوحدة</label>
+      <select id="kind">
+        <option value="res">سكني</option>
+        <option value="nonres">غير سكني (تجاري / إداري / صناعي / مهني)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="use">حالة الإشغال</label>
+      <select id="use">
+        <option value="own">سكن خاص رئيسي للمالك وأسرته</option>
+        <option value="let">مؤجر أو غير مخصص كسكن رئيسي للمالك</option>
+      </select>
+      <span class="hint">الإعفاء ١٠٠ ألف جنيه صافي إيجار سنوي مشروط بأن تكون الوحدة سكنًا رئيسيًا للمالك وأسرته.</span>
+    </div>
+    <label class="check" for="incentive">
+      <input type="checkbox" id="incentive" name="incentive">
+      <span>قدّمت الإقرار العقاري في موعده وبكامل البيانات (حافز خصم ٢٥٪ للسكني و١٠٪ لغير السكني — المادة ١٤ مكررًا).</span>
+    </label>
+    <label class="check" for="prepay">
+      <input type="checkbox" id="prepay" name="prepay">
+      <span>سدّدت تحت حساب الضريبة مع الإقرار (خصم إضافي ٥٪ من نفس الضريبة المستحقة، ليصل الإجمالي إلى ٣٠٪ للسكني و١٥٪ لغير السكني).</span>
+    </label>
+    <button class="btn" type="submit">احسب الضريبة العقارية</button>
+    <p class="err" id="property-err"></p>
+
+    <div class="result" id="property-result">
+      <div class="amount"><span id="taxOut">—</span> <small>جنيه ضريبة عقارية سنوية تقديرية</small></div>
+      <ul class="rows" id="propRows"></ul>
+      <p class="note" id="property-note"></p>
+    </div>
+  </form>
+
+  <section class="block">
+    <h2>القواعد المطبقة</h2>
+    <ul class="plain">
+      <li>السعر <b>١٠٪</b> من القيمة الإيجارية السنوية بعد استبعاد <b>٣٠٪</b> مقابل مصاريف الصيانة للوحدات السكنية و<b>٣٢٪</b> لغير السكنية (المادة ١١).</li>
+      <li><b>حد إعفاء السكن الخاص الرئيسي:</b> صافي القيمة الإيجارية السنوية <b>أقل من ١٠٠ ألف جنيه</b> (كان ٢٤ ألفًا قبل القانون ٣ لسنة ٢٠٢٦)، وما زاد على ذلك يخضع للضريبة. الإعفاء لوحدة واحدة يتخذها المكلف سكنًا رئيسيًا له ولأسرته (الزوج والزوجة والأولاد القصر) — المادة ١٨/د.</li>
+      <li><b>مقابل الـ ٨ ملايين:</b> المصلحة ووزارة المالية بيوصفوا حد الإعفاء بأنه يعادل وحدة قيمتها السوقية حتى ٨ ملايين جنيه، لكن المعيار القانوني المكتوب في المادة ١٨/د هو صافي القيمة الإيجارية (١٠٠ ألف جنيه)، والقيمة السوقية مش شرط مستقل في النص.</li>
+      <li><b>إعفاء غير السكني:</b> كل وحدة تجارية أو صناعية أو إدارية أو مهنية صافي قيمتها الإيجارية أقل من <b>١٢٠٠ جنيه</b> معفاة، وما زاد يخضع للضريبة — المادة ١٨/هـ.</li>
+      <li><b>حوافز الإقرار:</b> خصم ٢٥٪ من الضريبة السنوية للسكني و١٠٪ لغير السكني لمن يقدّم الإقرار في موعده، ويجوز قرار من الوزير بخصم إضافي لا يجاوز ٥٪ عند السداد تحت حساب الضريبة (المادة ١٤ مكررًا).</li>
+      <li><b>ترتيب الحساب:</b> القيمة الإيجارية − مصاريف الصيانة = الصافي، ثم يُخصم حد الإعفاء، ثم ١٠٪، ثم حوافز الإقرار إن انطبقت.</li>
+      <li><b>الخصمان على نفس الأساس:</b> نسبة ٢٥٪ ونسبة ٥٪ كلتاهما «من الضريبة المستحقة سنويًا» قبل أي خصم، يعني إجمالي ٣٠٪ للسكني و١٥٪ لغير السكني، وده اللي وزارة المالية بتقوله في شرحها (٦ أكتوبر ٢٠٢٦).</li>
+      <li><b>الإقرار إلزامي حتى للمعفى:</b> يقدّم المالك إقرارًا كل خمس سنوات عن كل وحداته ويطلب الإعفاء فيه.</li>
+    </ul>
+    <p class="src">المصادر: <a href="https://mksegypt.org/ar/laws/24663" target="_blank" rel="noopener">قانون ٣ لسنة ٢٠٢٦ بتعديل قانون ١٩٦ لسنة ٢٠٠٨ (المادة ١٨/د و١٤ مكررًا)</a> · <a href="https://www.rta.gov.eg/news/%D8%A7%D9%84%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D9%87%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9-%D8%A8%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9-1" target="_blank" rel="noopener">مصلحة الضرائب العقارية — التعديلات والتسهيلات (١٠ مارس ٢٠٢٦)</a> · <a href="https://mof.gov.eg/ar/media/learn-more/news-2" target="_blank" rel="noopener">وزارة المالية — الضرائب العقارية ببساطة (٦ أكتوبر ٢٠٢٦)</a> · <a href="https://alhasswalawfirm.com/law-library/law-196-2008" target="_blank" rel="noopener">النص المدمج لقانون ١٩٦ لسنة ٢٠٠٨ بعد تعديل ٢ أبريل ٢٠٢٦</a>. آخر مراجعة: ٩ ديسمبر ٢٠٢٦.</p>
+  </section>
+
+  <section class="block">
+    <h2>اللي الحاسبة مش بتحسبه</h2>
+    <ul class="plain">
+      <li>تقدير القيمة الإيجارية نفسه — ده شغل لجان الحصر والتقدير بالمصلحة، والحاسبة بتاخده منك كمدخل.</li>
+      <li>الإعفاءات الأخرى في المادة ١٨ (الجمعيات، المستشفيات، المدارس غير الهادفة للربح، مقار الأحزاب والنقابات، مراكز الشباب، وغيرها).</li>
+      <li>الحد الأقصى لزيادة القيمة بعد إعادة التقدير كل خمس سنوات (٣٠٪ سكني و٤٥٪ غير سكني)، وأي تقسيط أو مقابل تأخير على الضريبة العقارية.</li>
+      <li>الوحدات الخاضعة لقوانين الإيجار القديم وقواعد تثبيت القيمة الإيجارية.</li>
+    </ul>
+    <p class="note"><strong>تنبيه:</strong> النتيجة استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disc">النتائج استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+    <p>آخر مراجعة للمحتوى والمصادر: ٩ ديسمبر ٢٠٢٦ · <a href="./sources.html">المصادر والمراجع</a> · <a href="./contact.html">تواصل</a> · <a href="https://www.linkedin.com/in/ahmed-allam-174876434/" target="_blank" rel="noopener noreferrer">لينكدإن</a></p>
+  </div>
+</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>

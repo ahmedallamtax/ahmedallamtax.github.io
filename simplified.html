@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة الضريبة المبسطة — أحمد علام</title>
+<meta name="description" content="احسب ضريبة الدخل على حجم الأعمال بنسب القانون ٦ لسنة ٢٠٢٥ للمشروعات التي لا يتجاوز حجم أعمالها ٢٠ مليون جنيه.">
+<meta name="theme-color" content="#0d2b45">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="canonical" href="https://ashrafezz473-alt.github.io/simplified.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أحمد علام — حاسبات ضريبية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة الضريبة المبسطة — أحمد علام">
+<meta property="og:description" content="احسب ضريبة الدخل على حجم الأعمال بنسب القانون ٦ لسنة ٢٠٢٥ للمشروعات التي لا يتجاوز حجم أعمالها ٢٠ مليون جنيه.">
+<meta property="og:url" content="https://ashrafezz473-alt.github.io/simplified.html">
+<meta property="og:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد علام — محاسب ضرائب — حاسبات ضريبية استرشادية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة الضريبة المبسطة — أحمد علام">
+<meta name="twitter:description" content="احسب ضريبة الدخل على حجم الأعمال بنسب القانون ٦ لسنة ٢٠٢٥ للمشروعات التي لا يتجاوز حجم أعمالها ٢٠ مليون جنيه.">
+<meta name="twitter:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <svg class="mono" viewBox="0 0 64 64" role="img" aria-label="شعار أحمد علام"><rect width="64" height="64" rx="14" fill="#0d2b45"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#b98b2f" stroke-width="1.2" opacity=".55"/><path d="M17 47 L26.5 19 L36 47" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47 L37.5 19 L47 47" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.6 37.5 H31.4" stroke="#c9a45c" stroke-width="2.2" stroke-linecap="round"/><path d="M32.6 37.5 H42.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="brand-text"><strong>أحمد علام</strong><small>محاسب ضرائب</small></span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./incometax.html">ضريبة الدخل</a>
+      <a href="./simplified.html" aria-current="page">الضريبة المبسطة</a>
+      <a href="./penalty.html">مقابل التأخير</a>
+      <a href="./property.html">العقارية</a>
+      <a href="./stamp.html">الدمغة</a>
+      <a href="./guides.html">أدلة</a>
+      <a href="./contact.html">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">قانون ٦ لسنة ٢٠٢٥ — ساري من ١ مارس ٢٠٢٥</span>
+    <h1>حاسبة الضريبة المبسطة</h1>
+    <p class="lead">اكتب حجم أعمالك السنوي بالجنيه، والحاسبة تحدد الشريحة والنسبة والضريبة المستحقة على نشاطك.</p>
+  </div>
+
+  <form class="calc" id="simplified-form" novalidate>
+    <div class="field">
+      <label for="turnover">حجم الأعمال السنوي (بالجنيه)
+        <span class="hint">إجمالي الإيرادات السنوية قبل المصروفات — الضريبة المبسطة بتتحسب على حجم الأعمال مش على الأرباح.</span>
+      </label>
+      <input type="number" id="turnover" name="turnover" inputmode="numeric" min="0" step="1000" placeholder="مثال: 850000" autocomplete="off">
+    </div>
+    <button class="btn" type="submit">احسب الضريبة</button>
+    <p class="err" id="simplified-err"></p>
+
+    <div class="result" id="simplified-result">
+      <div class="amount"><span id="taxOut">—</span> <small>جنيه ضريبة الدخل السنوية التقديرية</small></div>
+      <ul class="rows">
+        <li><span>الشريحة</span><b id="bandOut">—</b></li>
+        <li><span>النسبة المطبقة</span><b id="rateOut">—</b></li>
+        <li><span>حجم الأعمال المدخل</span><b id="turnoverOut">—</b></li>
+        <li><span>النسبة الفعلية من حجم الأعمال</span><b id="effOut">—</b></li>
+      </ul>
+      <p class="note" id="simplified-note"></p>
+    </div>
+  </form>
+
+  <section class="block">
+    <h2>شرائح القانون</h2>
+    <div class="table-wrap">
+      <table id="bandsTable">
+        <thead><tr><th>حجم الأعمال السنوي</th><th>النسبة على حجم الأعمال</th></tr></thead>
+        <tbody>
+          <tr><td>أقل من ٥٠٠ ألف جنيه</td><td>٠٫٤٪</td></tr>
+          <tr><td>من ٥٠٠ ألف إلى أقل من ٢ مليون جنيه</td><td>٠٫٥٪</td></tr>
+          <tr><td>من ٢ مليون إلى أقل من ٣ ملايين جنيه</td><td>٠٫٧٥٪</td></tr>
+          <tr><td>من ٣ ملايين إلى أقل من ١٠ ملايين جنيه</td><td>١٪</td></tr>
+          <tr><td>من ١٠ ملايين إلى ٢٠ مليون جنيه (بدون تجاوز)</td><td>١٫٥٪</td></tr>
+        </tbody>
+        <caption>المادة (١٠) من قانون ٦ لسنة ٢٠٢٥ بشأن بعض الحوافز والتيسيرات الضريبية للمشروعات التي لا يتجاوز حجم أعمالها السنوي عشرين مليون جنيه.</caption>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>شروط لازم تعرفها</h2>
+    <ul class="plain">
+      <li>النظام للمشروعات التي لا يتجاوز حجم أعمالها السنوي <b>٢٠ مليون جنيه</b>، بما فيها الأنشطة المهنية، ويتم الانضمام إليه <b>بطلب</b> لا بقوة القانون.</li>
+      <li>لو حجم الأعمال تجاوز ٢٠ مليون جنيه في سنة بنسبة لا تزيد على ٢٠٪ ولمرة واحدة خلال خمس سنوات، المشروع يستمر في النظام بسعر ١٫٥٪؛ لو زاد عن كده أو تكرر، الاستفادة تنتهي من السنة التالية.</li>
+      <li>مع النظام: إعفاء من الفحص الضريبي خمس سنوات من تاريخ طلب الاستفادة، وإعفاء من نظام الخصم والدفعات المقدمة، وإقرار القيمة المضافة ربع سنوي بدل شهري، وإقرار المرتبات سنوي، وإعفاء من إمساك الدفاتر المعقدة مع الالتزام بالنظم المبسطة للسجلات.</li>
+      <li>الضريبة المبسطة مش بديل عن ضريبة القيمة المضافة ولا عن تأمينات العاملين؛ كل واحدة لها حسابها.</li>
+    </ul>
+    <p class="src">المصدر: نص القانون الرسمي على موقع المصلحة — <a href="https://eta.gov.eg/sites/default/files/2025-02/law%5Fno.6.of%5F.2025.pdf" target="_blank" rel="noopener">قانون ٦ لسنة ٢٠٢٥ (PDF)</a>، وبيان المصلحة <a href="https://eta.gov.eg/ar/news/alnzam-aldryby-almbst-wfqa-llqanwn-rqm-6-lsnt-2025-frst-daymt-ldm-almnshat-alsghyrt-wthqyq" target="_blank" rel="noopener">النظام الضريبي المبسط وفقًا للقانون ٦ لسنة ٢٠٢٥</a>. آخر مراجعة: ٩ ديسمبر ٢٠٢٦.</p>
+  </section>
+
+  <section class="block">
+    <p class="note"><strong>تنبيه:</strong> النتيجة استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. الشريحة تتحدد بحجم الأعمال السنوي الفعلي المعتمد في إقرارك.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disc">النتائج استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+    <p>آخر مراجعة للمحتوى والمصادر: ٩ ديسمبر ٢٠٢٦ · <a href="./sources.html">المصادر والمراجع</a> · <a href="./contact.html">تواصل</a> · <a href="https://www.linkedin.com/in/ahmed-allam-174876434/" target="_blank" rel="noopener noreferrer">لينكدإن</a></p>
+  </div>
+</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>

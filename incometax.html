@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة ضريبة الدخل — أحمد علام</title>
+<meta name="description" content="حاسبة ضريبة الدخل في مصر: أفراد (كسب العمل بشرائح القانون ٧ لسنة ٢٠٢٤) وشركات (٢٢٫٥٪ على صافي الأرباح).">
+<meta name="theme-color" content="#0d2b45">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="canonical" href="https://ashrafezz473-alt.github.io/incometax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أحمد علام — حاسبات ضريبية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة ضريبة الدخل — أحمد علام">
+<meta property="og:description" content="حاسبة ضريبة الدخل في مصر: أفراد (كسب العمل بشرائح القانون ٧ لسنة ٢٠٢٤) وشركات (٢٢٫٥٪ على صافي الأرباح).">
+<meta property="og:url" content="https://ashrafezz473-alt.github.io/incometax.html">
+<meta property="og:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد علام — محاسب ضرائب — حاسبات ضريبية استرشادية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة ضريبة الدخل — أحمد علام">
+<meta name="twitter:description" content="حاسبة ضريبة الدخل في مصر: أفراد (كسب العمل بشرائح القانون ٧ لسنة ٢٠٢٤) وشركات (٢٢٫٥٪ على صافي الأرباح).">
+<meta name="twitter:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <svg class="mono" viewBox="0 0 64 64" role="img" aria-label="شعار أحمد علام"><rect width="64" height="64" rx="14" fill="#0d2b45"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#b98b2f" stroke-width="1.2" opacity=".55"/><path d="M17 47 L26.5 19 L36 47" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47 L37.5 19 L47 47" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.6 37.5 H31.4" stroke="#c9a45c" stroke-width="2.2" stroke-linecap="round"/><path d="M32.6 37.5 H42.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="brand-text"><strong>أحمد علام</strong><small>محاسب ضرائب</small></span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./incometax.html" aria-current="page">ضريبة الدخل</a>
+      <a href="./simplified.html">الضريبة المبسطة</a>
+      <a href="./penalty.html">مقابل التأخير</a>
+      <a href="./property.html">العقارية</a>
+      <a href="./stamp.html">الدمغة</a>
+      <a href="./guides.html">أدلة</a>
+      <a href="./contact.html">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">شرائح ٢٠٢٤/٢٠٢٥ وما بعدها — قانون ٩١ لسنة ٢٠٠٥ معدّلًا بالقانون ٧ لسنة ٢٠٢٤</span>
+    <h1>حاسبة ضريبة الدخل</h1>
+    <p class="lead">اختار الوضع: أفراد لضريبة كسب العمل على المرتب، أو شركات لضريبة أرباح الأشخاص الاعتبارية.</p>
+  </div>
+
+  <div class="modes" role="tablist" aria-label="نوع الممول">
+    <button class="mode-btn" id="modeInd" type="button" role="tab" aria-selected="true">أفراد (كسب عمل)</button>
+    <button class="mode-btn" id="modeCorp" type="button" role="tab" aria-selected="false">شركات (أرباح)</button>
+  </div>
+
+  <form class="calc" id="income-form" novalidate>
+    <div id="indFields">
+      <div class="field">
+        <label for="grossIncome">إجمالي الدخل السنوي من كسب العمل (بالجنيه)
+          <span class="hint">المرتب السنوي الإجمالي وما في حكمه، قبل خصم الإعفاء الشخصي والتأمينات.</span>
+        </label>
+        <input type="number" id="grossIncome" inputmode="numeric" min="0" step="1000" placeholder="مثال: 240000" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="insurance">حصة العامل في التأمينات الاجتماعية سنويًا (اختياري)
+          <span class="hint">تُخصم قبل تطبيق الشرائح. سيبه صفر لو مش عايز تدخلها.</span>
+        </label>
+        <input type="number" id="insurance" inputmode="numeric" min="0" step="100" placeholder="0" autocomplete="off">
+      </div>
+    </div>
+    <div id="corpFields" hidden>
+      <div class="field">
+        <label for="profit">صافي الربح السنوي الخاضع للضريبة (بالجنيه)
+          <span class="hint">صافي الأرباح بعد المصروفات المسموح بها، قبل الضريبة.</span>
+        </label>
+        <input type="number" id="profit" inputmode="numeric" min="0" step="1000" placeholder="مثال: 1000000" autocomplete="off">
+      </div>
+    </div>
+    <button class="btn" type="submit">احسب الضريبة</button>
+    <p class="err" id="income-err"></p>
+
+    <div class="result" id="income-result">
+      <div class="amount"><span id="taxOut">—</span> <small id="taxLabel">جنيه ضريبة سنوية تقديرية</small></div>
+      <ul class="rows" id="incomeRows"></ul>
+      <div class="table-wrap" id="slicesWrap" hidden>
+        <table id="slicesTable">
+          <thead><tr><th>الشريحة</th><th>النسبة</th><th>المبلغ الخاضع</th><th>الضريبة</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="income-note"></p>
+    </div>
+  </form>
+
+  <section class="block">
+    <h2>الشرائح والقواعد</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>صافي الدخل السنوي الخاضع</th><th>الشرائح المطبقة</th></tr></thead>
+        <tbody>
+          <tr><td>حتى ٦٠٠ ألف جنيه</td><td>٠٪ حتى ٤٠ ألفًا، ثم ١٠٪ حتى ٥٥ ألفًا، و١٥٪ حتى ٧٠ ألفًا، و٢٠٪ حتى ٢٠٠ ألف، و٢٢٫٥٪ حتى ٤٠٠ ألف، و٢٥٪ على ما زاد</td></tr>
+          <tr><td>أكثر من ٦٠٠ ألف حتى ٧٠٠ ألف</td><td>تسقط شريحة الصفر: ١٠٪ من أول جنيه حتى ٥٥ ألفًا، ثم ١٥٪ حتى ٧٠ ألفًا، و٢٠٪ حتى ٢٠٠ ألف، و٢٢٫٥٪ حتى ٤٠٠ ألف، و٢٥٪ على ما زاد</td></tr>
+          <tr><td>أكثر من ٧٠٠ ألف حتى ٨٠٠ ألف</td><td>١٥٪ من أول جنيه حتى ٧٠ ألفًا، ثم ٢٠٪ حتى ٢٠٠ ألف، و٢٢٫٥٪ حتى ٤٠٠ ألف، و٢٥٪ على ما زاد</td></tr>
+          <tr><td>أكثر من ٨٠٠ ألف حتى ٩٠٠ ألف</td><td>٢٠٪ من أول جنيه حتى ٢٠٠ ألف، ثم ٢٢٫٥٪ حتى ٤٠٠ ألف، و٢٥٪ على ما زاد</td></tr>
+          <tr><td>أكثر من ٩٠٠ ألف حتى ١٫٢ مليون</td><td>٢٢٫٥٪ من أول جنيه حتى ٤٠٠ ألف، ثم ٢٥٪ على ما زاد</td></tr>
+          <tr><td>أكثر من ١٫٢ مليون</td><td>٢٥٪ من أول جنيه حتى ١٫٢ مليون، ثم ٢٧٫٥٪ على ما زاد</td></tr>
+        </tbody>
+        <caption>المادة (٨) من قانون الضريبة على الدخل ٩١ لسنة ٢٠٠٥ كما استُبدلت بالقانون ٧ لسنة ٢٠٢٤، والإعفاء الشخصي ٢٠ ألف جنيه سنويًا (المادة ١٣/١).</caption>
+      </table>
+    </div>
+    <p class="src">المصادر: <a href="https://www.investinegypt.gov.eg/Documents/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%207%20%D9%84%D8%B3%D9%86%D8%A9%202024.pdf" target="_blank" rel="noopener">قانون ٧ لسنة ٢٠٢٤ (الجريدة الرسمية)</a> · <a href="https://eta.gov.eg/ar/node/1382" target="_blank" rel="noopener">مصلحة الضرائب: طريقة احتساب ضريبة المرتبات والإعفاء الشخصي</a> · <a href="https://www.eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" target="_blank" rel="noopener">قانون ١٥١ لسنة ٢٠٢٦ (لا يغيّر جدول المادة ٨)</a>. آخر مراجعة: ٩ ديسمبر ٢٠٢٦.</p>
+  </section>
+
+  <section class="block">
+    <h2>الشركات</h2>
+    <ul class="plain">
+      <li>السعر العام <b>٢٢٫٥٪</b> على صافي الأرباح السنوية للأشخاص الاعتبارية، ويُقرَّب وعاء الضريبة لأقرب عشرة جنيهات أقل (المادة ٤٩).</li>
+      <li>استثناءات بسعر ٤٠٪: هيئة قناة السويس، والهيئة المصرية العامة للبترول، والبنك المركزي؛ وشركات البحث عن البترول والغاز وإنتاجها ٤٠٫٥٥٪.</li>
+      <li>المشروعات الصغيرة التي تنضم للنظام المبسط في قانون ٦ لسنة ٢٠٢٥ بتُحسب بنسب على حجم الأعمال لا على الربح — استخدم <a href="./simplified.html">حاسبة الضريبة المبسطة</a>.</li>
+      <li>توزيعات الأرباح تخضع لضريبة منفصلة بسعر ١٠٪ (المادة ٥٦ مكررًا) وهي غير محسوبة هنا.</li>
+    </ul>
+    <p class="src">المصدر: <a href="https://www.wipo.int/wipolex/en/text/578784" target="_blank" rel="noopener">نص قانون ٩١ لسنة ٢٠٠٥ (المادة ٤٩ والمادة ٥٦ مكررًا)</a>، ومقارنته بقانون ١٥١ لسنة ٢٠٢٦ الذي عدّل مواد أخرى غير المادة ٤٩. آخر مراجعة: ٩ ديسمبر ٢٠٢٦.</p>
+  </section>
+
+  <section class="block">
+    <h2>اللي الحاسبة مش بتحسبه</h2>
+    <ul class="plain">
+      <li>التأمينات الاجتماعية: بتتخصم لو كتبتها، لكن نسبة الاستقطاع نفسها مش محسوبة هنا.</li>
+      <li>أكثر من مصدر دخل (نشاط تجاري، مهنة غير تجارية، ثروة عقارية) — الجدول هنا لكسب العمل فقط.</li>
+      <li>الأرباح الرأسمالية، وتوزيعات الأرباح، والحوافز والإعفاءات الخاصة، والمناطق الاقتصادية، والنظم الخاصة.</li>
+      <li>اشتراكات صناديق التأمين الخاصة وأقساط التأمين (لها حد أقصى ١٥٪ من صافي الدخل أو ١٠٠٠٠ جنيه أيهما أقل).</li>
+      <li>الإقرار الضريبي السنوي وتسوياته، وضريبة القيمة المضافة والمرتبات الشهرية.</li>
+    </ul>
+    <p class="note"><strong>تنبيه:</strong> النتيجة استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disc">النتائج استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+    <p>آخر مراجعة للمحتوى والمصادر: ٩ ديسمبر ٢٠٢٦ · <a href="./sources.html">المصادر والمراجع</a> · <a href="./contact.html">تواصل</a> · <a href="https://www.linkedin.com/in/ahmed-allam-174876434/" target="_blank" rel="noopener noreferrer">لينكدإن</a></p>
+  </div>
+</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>

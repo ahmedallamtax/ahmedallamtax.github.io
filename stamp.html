@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة ضريبة الدمغة — أحمد علام</title>
+<meta name="description" content="احسب ضريبة الدمغة في مصر: دمغة المرتبات للجهات الحكومية، دمغة العقود، التعاملات على البورصة، الاستحواذ والتخارج، والتسهيلات الائتمانية.">
+<meta name="theme-color" content="#0d2b45">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="canonical" href="https://ashrafezz473-alt.github.io/stamp.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أحمد علام — حاسبات ضريبية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة ضريبة الدمغة — أحمد علام">
+<meta property="og:description" content="احسب ضريبة الدمغة في مصر: دمغة المرتبات للجهات الحكومية، دمغة العقود، التعاملات على البورصة، الاستحواذ والتخارج، والتسهيلات الائتمانية.">
+<meta property="og:url" content="https://ashrafezz473-alt.github.io/stamp.html">
+<meta property="og:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد علام — محاسب ضرائب — حاسبات ضريبية استرشادية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة ضريبة الدمغة — أحمد علام">
+<meta name="twitter:description" content="احسب ضريبة الدمغة في مصر: دمغة المرتبات للجهات الحكومية، دمغة العقود، التعاملات على البورصة، الاستحواذ والتخارج، والتسهيلات الائتمانية.">
+<meta name="twitter:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <svg class="mono" viewBox="0 0 64 64" role="img" aria-label="شعار أحمد علام"><rect width="64" height="64" rx="14" fill="#0d2b45"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#b98b2f" stroke-width="1.2" opacity=".55"/><path d="M17 47 L26.5 19 L36 47" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47 L37.5 19 L47 47" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.6 37.5 H31.4" stroke="#c9a45c" stroke-width="2.2" stroke-linecap="round"/><path d="M32.6 37.5 H42.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="brand-text"><strong>أحمد علام</strong><small>محاسب ضرائب</small></span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./incometax.html">ضريبة الدخل</a>
+      <a href="./simplified.html">الضريبة المبسطة</a>
+      <a href="./penalty.html">مقابل التأخير</a>
+      <a href="./property.html">العقارية</a>
+      <a href="./stamp.html" aria-current="page">الدمغة</a>
+      <a href="./guides.html">أدلة</a>
+      <a href="./contact.html">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">قانون الدمغة ١١١ لسنة ١٩٨٠ وتعديلاته</span>
+    <h1>حاسبة ضريبة الدمغة</h1>
+    <p class="lead">اختار نوع الدمغة الأول، وبعدها الحاسبة تطلب منك المبلغ والبيانات اللي يحددها النوع. كل نوع هنا له سعر منصوص عليه في القانون، والأنواع اللي مش قادرين نثبت سعرها مش موجودة.</p>
+  </div>
+
+  <form class="calc" id="stamp-form" novalidate>
+    <div class="field">
+      <label for="stampType">نوع الدمغة</label>
+      <select id="stampType">
+        <option value="salary">دمغة المرتبات والأجور والمكافآت — الجهات الحكومية وشركات القطاع العام (م. ٧٩)</option>
+        <option value="contract">دمغة العقود والإشهادات — لكل ورقة (م. ٤٤)</option>
+        <option value="egx">بيع وشراء أوراق مالية مقيدة بالبورصة (م. ٨٣ مكررًا)</option>
+        <option value="acquire">الاستحواذ أو التخارج في صفقة واحدة (م. ٨٣ مكررًا أ)</option>
+        <option value="credit">التسهيلات الائتمانية والقروض والسلف (م. ٥٧)</option>
+      </select>
+    </div>
+
+    <div class="field" id="amountField">
+      <label for="stampAmount" id="amountLabel">المبلغ (بالجنيه)</label>
+      <input type="number" id="stampAmount" inputmode="numeric" min="0" step="100" placeholder="مثال: 10000" autocomplete="off">
+      <span class="hint" id="amountHint"></span>
+    </div>
+
+    <div class="field" id="sheetsField" hidden>
+      <label for="sheets">عدد أوراق العقد أو الإشهاد</label>
+      <input type="number" id="sheets" inputmode="numeric" min="1" step="1" placeholder="مثال: 3" autocomplete="off">
+      <span class="hint">السعر ١٥٠ مليمًا لكل ورقة، أي ٠٫١٥ جنيه.</span>
+    </div>
+
+    <div class="field" id="sameDayField" hidden>
+      <label for="sameDay">هل تمت عمليتا الشراء والبيع في نفس اليوم؟</label>
+      <select id="sameDay">
+        <option value="no">لا — عمليتان في يومين مختلفين (٠٫٥ في الألف لكل طرف)</option>
+        <option value="yes">نعم — نفس اليوم (٠٫٢٥ في الألف لكل طرف)</option>
+      </select>
+    </div>
+
+    <div class="field" id="quarterField" hidden>
+      <label for="quarters">عدد الأرباع التي استُخدمت فيها التسهيلات</label>
+      <input type="number" id="quarters" inputmode="numeric" min="1" max="4" step="1" value="1" autocomplete="off">
+      <span class="hint">السعر ١ في الألف من الرصيد المستخدم لكل ربع سنة.</span>
+    </div>
+
+    <button class="btn" type="submit">احسب الدمغة</button>
+    <p class="err" id="stamp-err"></p>
+
+    <div class="result" id="stamp-result">
+      <div class="amount"><span id="taxOut">—</span> <small>جنيه دمغة تقديرية</small></div>
+      <ul class="rows" id="stampRows"></ul>
+      <p class="note" id="stamp-note"></p>
+    </div>
+  </form>
+
+  <section class="block">
+    <h2>الأنواع المشمولة وأسعارها</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>النوع</th><th>السعر المنصوص عليه</th><th>مين يتحملها</th></tr></thead>
+        <tbody>
+          <tr><td>المرتبات والأجور والمكافآت والإعانات التي تصرفها الجهات الحكومية وشركات القطاع العام (م. ٧٩)</td><td>٥٠ جنيهًا الأولى معفاة، ثم ٦ في الألف حتى ٢٥٠، و٦٫٥ في الألف حتى ٥٠٠، و٧ في الألف حتى ١٠٠٠، و٧٫٥ في الألف حتى ٥٠٠٠، و٨ في الألف حتى ١٠٠٠٠، ثم ٣ في الألف على الزيادة</td><td>الشخص أو الجهة التي يتم الصرف لها (م. ٨١)</td></tr>
+          <tr><td>العقود والإشهادات، بعوض أو بغير عوض، مدنية أو تجارية (م. ٤٤)</td><td>١٥٠ مليمًا عن كل ورقة</td><td>أطراف العقد</td></tr>
+          <tr><td>بيع وشراء الأوراق المالية المقيدة بالبورصة (م. ٨٣ مكررًا)</td><td>٠٫٥ في الألف على المشتري و٠٫٥ في الألف على البائع، أو ٠٫٢٥ + ٠٫٢٥ لنفس اليوم — بدون خصم تكاليف</td><td>البائع والمشتري مناصفة</td></tr>
+          <tr><td>الاستحواذ أو التخارج في صفقة واحدة (م. ٨٣ مكررًا أ)</td><td>٣ في الألف على كل من البائع والمشتري، بدون خصم تكاليف</td><td>البائع والمشتري</td></tr>
+          <tr><td>التسهيلات الائتمانية والقروض والسلف الممنوحة من البنوك (م. ٥٧)</td><td>١ في الألف من المبلغ المستخدم لكل ربع سنة، مضافًا لرصيد أول المدة</td><td>البنك والعميل مناصفة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">المصدر: <a href="https://alhasswalawfirm.com/law-library/law-111-1980" target="_blank" rel="noopener">نص قانون الدمغة ١١١ لسنة ١٩٨٠ (مواد ٤٤، ٥٧، ٧٩، ٨١، ٨٣ مكررًا، ٨٣ مكررًا أ)</a> · تعديل أسعار البورصة: <a href="https://www.eta.gov.eg/sites/default/files/2026-08/law.no_.153.of_.2026.pdf" target="_blank" rel="noopener">قانون ١٥٣ لسنة ٢٠٢٦ (PDF من مصلحة الضرائب)</a> · <a href="https://portal.eta.gov.eg/ar/content/qwanyn-w-lwayh-akhry-dhat-slt" target="_blank" rel="noopener">قوانين الدمغة على موقع المصلحة</a>. آخر مراجعة: ٩ ديسمبر ٢٠٢٦.</p>
+  </section>
+
+  <section class="block">
+    <h2>أنواع مش محسوبة هنا (لعدم إثبات سعرها من مصدر رسمي)</h2>
+    <ul class="plain">
+      <li>الدمغة النوعية على المحررات المتنوعة: الشهادات، التصاريح، الرخص، صور المستندات، والدفاتر — لكل نوع فئة نقدية مستقلة في جداول القانون.</li>
+      <li>دمغة الإعلانات والملصقات، ودمغة عقود الزواج والطلاق (م. ٤٦: جنيه ونصف لعقد الزواج وجنيه لوثيقة الطلاق — لم تُدرج لأن التطبيق العملي يتم بفئات محدثة).</li>
+      <li>دمغة أقساط التأمين التي تحصّلها شركات التأمين (٨ في الألف سنويًا) — تحتاج تحديد الوعاء مع الشركة.</li>
+      <li>ضريبة الدمغة على المعاملات البنكية الأخرى، وعلى الأوراق التجارية، وعلى أوعية الاستثمار، وأي فئة خاصة بقوانين أخرى.</li>
+      <li>غرامات وكيفية التوريد والتحصيل (نماذج ٦ وغيرها) — خارج نطاق الحساب.</li>
+    </ul>
+    <p class="note"><strong>تنبيه:</strong> النتيجة استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disc">النتائج استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+    <p>آخر مراجعة للمحتوى والمصادر: ٩ ديسمبر ٢٠٢٦ · <a href="./sources.html">المصادر والمراجع</a> · <a href="./contact.html">تواصل</a> · <a href="https://www.linkedin.com/in/ahmed-allam-174876434/" target="_blank" rel="noopener noreferrer">لينكدإن</a></p>
+  </div>
+</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>

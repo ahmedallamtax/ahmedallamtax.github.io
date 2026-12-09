@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة مقابل التأخير — أحمد علام</title>
+<meta name="description" content="احسب مقابل التأخير على ضريبة اتأخر سدادها وفق المادة ١١٠ من قانون ٩١ لسنة ٢٠٠٥، بسعر السنة المعلن من مصلحة الضرائب، مع حد ١٠٠٪ من أصل الضريبة.">
+<meta name="theme-color" content="#0d2b45">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="canonical" href="https://ashrafezz473-alt.github.io/penalty.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أحمد علام — حاسبات ضريبية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة مقابل التأخير — أحمد علام">
+<meta property="og:description" content="احسب مقابل التأخير على ضريبة اتأخر سدادها وفق المادة ١١٠ من قانون ٩١ لسنة ٢٠٠٥، بسعر السنة المعلن من مصلحة الضرائب، مع حد ١٠٠٪ من أصل الضريبة.">
+<meta property="og:url" content="https://ashrafezz473-alt.github.io/penalty.html">
+<meta property="og:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد علام — محاسب ضرائب — حاسبات ضريبية استرشادية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة مقابل التأخير — أحمد علام">
+<meta name="twitter:description" content="احسب مقابل التأخير على ضريبة اتأخر سدادها وفق المادة ١١٠ من قانون ٩١ لسنة ٢٠٠٥، بسعر السنة المعلن من مصلحة الضرائب، مع حد ١٠٠٪ من أصل الضريبة.">
+<meta name="twitter:image" content="https://ashrafezz473-alt.github.io/assets/og-image.png">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <svg class="mono" viewBox="0 0 64 64" role="img" aria-label="شعار أحمد علام"><rect width="64" height="64" rx="14" fill="#0d2b45"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#b98b2f" stroke-width="1.2" opacity=".55"/><path d="M17 47 L26.5 19 L36 47" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47 L37.5 19 L47 47" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.6 37.5 H31.4" stroke="#c9a45c" stroke-width="2.2" stroke-linecap="round"/><path d="M32.6 37.5 H42.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="brand-text"><strong>أحمد علام</strong><small>محاسب ضرائب</small></span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./incometax.html">ضريبة الدخل</a>
+      <a href="./simplified.html" aria-current="page">الضريبة المبسطة</a>
+      <a href="./penalty.html">مقابل التأخير</a>
+      <a href="./property.html">العقارية</a>
+      <a href="./stamp.html">الدمغة</a>
+      <a href="./guides.html">أدلة</a>
+      <a href="./contact.html">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">المادة ١١٠ — قانون الضريبة على الدخل ٩١ لسنة ٢٠٠٥</span>
+    <h1>حاسبة مقابل التأخير</h1>
+    <p class="lead">بيتحسب على الضريبة اللي اتأخر سدادها، بسعر الائتمان والخصم المعلن من البنك المركزي في أول يناير مضافًا إليه ٢٪، عن كل شهر تأخير كامل، وبحد أقصى ١٠٠٪ من أصل الضريبة.</p>
+  </div>
+
+  <form class="calc" id="penalty-form" novalidate>
+    <div class="field">
+      <label for="taxAmount">الضريبة المستحقة غير المسددة (بالجنيه)
+        <span class="hint">المبلغ الأصلي فقط، بدون مقابل التأخير. أول ٢٠٠ جنيه من الضريبة لا يُحسب عليها مقابل تأخير.</span>
+      </label>
+      <input type="number" id="taxAmount" name="taxAmount" inputmode="numeric" min="0" step="100" placeholder="مثال: 50000" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="dueDate">آخر يوم للسداد (تاريخ الاستحقاق)
+        <span class="hint">اليوم اللي كان المفروض السداد يتم فيه. التأخير يبدأ من اليوم اللي بعده.</span>
+      </label>
+      <input type="date" id="dueDate" name="dueDate">
+    </div>
+    <div class="field">
+      <label for="payDate">تاريخ السداد الفعلي أو المتوقع</label>
+      <input type="date" id="payDate" name="payDate">
+    </div>
+    <label class="check" for="agreement">
+      <input type="checkbox" id="agreement" name="agreement">
+      <span>تم الاتفاق مع المصلحة على سداد الضريبة قبل صدور قرار لجنة الطعن (إعفاء ٣٠٪ من مقابل التأخير بشرط سداد الضريبة).</span>
+    </label>
+    <button class="btn" type="submit">احسب مقابل التأخير</button>
+    <p class="err" id="penalty-err"></p>
+
+    <div class="result" id="penalty-result">
+      <div class="amount"><span id="penaltyOut">—</span> <small>جنيه مقابل تأخير تقديري</small></div>
+      <ul class="rows">
+        <li><span>عدد شهور التأخير الكاملة</span><b id="monthsOut">—</b></li>
+        <li><span>وعاء الحساب (الضريبة ناقص ٢٠٠ جنيه)</span><b id="baseOut">—</b></li>
+        <li><span>النسبة السنوية المطبقة</span><b id="rateOut">—</b></li>
+        <li><span>مقابل التأخير قبل الحد الأقصى</span><b id="beforeCapOut">—</b></li>
+        <li><span>الإعفاء ٣٠٪</span><b id="reliefOut">—</b></li>
+        <li><span>إجمالي المستحق (الضريبة + مقابل التأخير)</span><b id="totalOut">—</b></li>
+      </ul>
+      <div class="table-wrap" id="yearsWrap" hidden>
+        <table id="yearsTable">
+          <thead><tr><th>السنة</th><th>عدد الشهور</th><th>السعر السنوي</th><th>المبلغ</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="penalty-note"></p>
+    </div>
+  </form>
+
+  <section class="block">
+    <h2>أسعار مقابل التأخير المعلنة</h2>
+    <div class="table-wrap">
+      <table id="ratesTable">
+        <thead><tr><th>سنة الحساب</th><th>سعر الائتمان والخصم في أول يناير</th><th>السعر السنوي لمقابل التأخير (+٢٪)</th></tr></thead>
+        <tbody>
+          <tr><td>٢٠٢٦</td><td>٢٠٫٥٠٪</td><td>٢٢٫٥٠٪</td></tr>
+          <tr><td>٢٠٢٥</td><td>٢٧٫٧٥٪</td><td>٢٩٫٧٥٪</td></tr>
+          <tr><td>٢٠٢٤</td><td>١٩٫٧٥٪</td><td>٢١٫٧٥٪</td></tr>
+          <tr><td>٢٠٢٣</td><td>١٦٫٧٥٪</td><td>١٨٫٧٥٪</td></tr>
+          <tr><td>٢٠٢٢</td><td>٨٫٧٥٪</td><td>١٠٫٧٥٪</td></tr>
+          <tr><td>٢٠٢١</td><td>٨٫٧٥٪</td><td>١٠٫٧٥٪</td></tr>
+        </tbody>
+        <caption>السعر السنوي = سعر الائتمان والخصم المعلن من البنك المركزي في أول يناير + ٢٪ (المادة ١١٠). سعر ٢٠٢٦ من الكتاب الدوري رقم ١ لسنة ٢٠٢٦: ٢٠٫٥٠٪.</caption>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>إزاي بنحسب</h2>
+    <ul class="plain">
+      <li>يبدأ الاستحقاق من <b>اليوم التالي</b> لانتهاء الأجل المحدد للسداد، ويُستبعد من الحساب <b>كسور الشهر</b> (الشهر الناقص ما يتحسبش) و<b>كسور الجنيه</b>.</li>
+      <li>لو التأخير امتد على أكتر من سنة، كل شهر يتحسب بسعر سنته، ثم تُجمع المبالغ.</li>
+      <li><b>حد أقصى:</b> مقابل التأخير لا يتجاوز ١٠٠٪ من أصل الضريبة المستحق عليها (المادة ٤٥ مكررًا من قانون الإجراءات الضريبية الموحد، المضافة بالقانون ٧ لسنة ٢٠٢٥).</li>
+      <li><b>إعفاء ٣٠٪</b> لو تم السداد باتفاق مع المصلحة قبل قرار لجنة الطعن، بشرط سداد الضريبة؛ والتعليمات التنفيذية ٨ لسنة ٢٠٢٦ حددت إن وعاء الـ٣٠٪ هو الحد الأقصى لمقابل التأخير بعد تطبيق المادة ٤٥ مكررًا.</li>
+      <li>التظلم أو الطعن القضائي لا يوقف استحقاق مقابل التأخير.</li>
+    </ul>
+    <p class="src">المصادر: <a href="https://eta.gov.eg/ar/content/qwanyn-aldrybt-ly-aldkhl" target="_blank" rel="noopener">قوانين الضريبة على الدخل — مصلحة الضرائب</a> · <a href="https://www.eta.gov.eg/sites/default/files/2025-02/law_no.7.of_.2025.pdf" target="_blank" rel="noopener">قانون ٧ لسنة ٢٠٢٥ (PDF)</a> · <a href="https://eta.gov.eg/ar/news/tlymat-tnfydhyt-jdydt-lhsm-alyt-ahtsab-mqabl-altakhyr-wtwhyd-alttbyq-bkaft-almamwryat" target="_blank" rel="noopener">تعليمات تنفيذية ٨ لسنة ٢٠٢٦</a> · <a href="https://portal.eta.gov.eg/ar/periodic-books-instruction/periodical-books" target="_blank" rel="noopener">الكتب الدورية (الكتاب الدوري ١ لسنة ٢٠٢٦)</a>. آخر مراجعة: ٩ ديسمبر ٢٠٢٦.</p>
+  </section>
+
+  <section class="block">
+    <p class="note"><strong>تنبيه:</strong> النتيجة استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. المصلحة هي اللي بتحدد المبلغ النهائي، وبتختلف المعالجة حسب نوع الضريبة وتاريخ الإخطار.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disc">النتائج استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+    <p>آخر مراجعة للمحتوى والمصادر: ٩ ديسمبر ٢٠٢٦ · <a href="./sources.html">المصادر والمراجع</a> · <a href="./contact.html">تواصل</a> · <a href="https://www.linkedin.com/in/ahmed-allam-174876434/" target="_blank" rel="noopener noreferrer">لينكدإن</a></p>
+  </div>
+</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>
