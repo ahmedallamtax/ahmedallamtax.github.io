@@ -186,6 +186,510 @@
     });
   }
 
+  /* ---------- المرتب: قانون ٧ لسنة ٢٠٢٤ للضريبة + قانون ١٤٨ لسنة ٢٠١٩ للتأمينات ----------
+     كل الأرقام القانونية في assets/payroll-rules.js — لو القانون اتغير بيتعدل هناك وبس. */
+  var RULES = window.PAYROLL_RULES || {
+    defaultYear: 'auto',
+    tax: {
+      personalExemption: 20000,
+      personalExemptionDisabled: 30000,
+      privatePremiums: { capRatio: 0.15, cap: 10000 },
+      bands: null
+    },
+    years: {
+      2026: {
+        effective: 'سارية من ١ يناير ٢٠٢٦',
+        ins: { min: 2700, max: 16700, employee: 0.11, employer: 0.1875 },
+        health: { employee: 0.01, employer: 0.04, min: 50 },
+        martyrsFund: 0.0005,
+        minWage: 7000
+      }
+    },
+    growth: { insLimitPerYear: 0.15 },
+    reviewed: ''
+  };
+  var TAX = RULES.tax || {};
+  var payState = null;
+  var payRecalc = null;
+
+  function payYearKeys() {
+    var ys = [];
+    for (var k in (RULES.years || {})) {
+      if (Object.prototype.hasOwnProperty.call(RULES.years, k)) ys.push(Number(k));
+    }
+    return ys.sort(function (a, b) { return a - b; });
+  }
+
+  function payDefaultYear() {
+    var ys = payYearKeys();
+    if (!ys.length) return RULES.year || new Date().getFullYear();
+    if (RULES.defaultYear && RULES.defaultYear !== 'auto') return Number(RULES.defaultYear);
+    var now = new Date().getFullYear(), pick = ys[0];
+    for (var i = 0; i < ys.length; i++) { if (ys[i] <= now) pick = ys[i]; }
+    return pick;
+  }
+
+  function payYearCfg(y) {
+    var ys = payYearKeys(), pick = ys[0], i;
+    for (i = 0; i < ys.length; i++) { if (ys[i] <= y) pick = ys[i]; }
+    return RULES.years[pick];
+  }
+
+  function payFlat(y) {
+    var c = payYearCfg(y) || RULES.years[payYearKeys()[0]];
+    return {
+      year: y,
+      insMin: c.ins.min, insMax: c.ins.max,
+      eeRate: c.ins.employee, erRate: c.ins.employer,
+      martyrsRate: c.martyrsFund,
+      healthEe: c.health.employee, healthEr: c.health.employer, healthMin: c.health.min,
+      minWage: c.minWage || 0,
+      effective: c.effective || '',
+      exempt: TAX.personalExemption, exemptDisabled: TAX.personalExemptionDisabled,
+      premCapRatio: TAX.privatePremiums.capRatio, premCap: TAX.privatePremiums.cap
+    };
+  }
+
+  var PAY = payFlat(payDefaultYear());
+
+  function payUseYear(y) {
+    var f = payFlat(y);
+    for (var k in f) { if (Object.prototype.hasOwnProperty.call(f, k)) PAY[k] = f[k]; }
+    PAY.year = y;
+    return PAY;
+  }
+
+  function payProjFlat(baseYear, i, prev) {
+    var y = baseYear + i;
+    if (RULES.years && RULES.years[y]) return payFlat(y);
+    var g = (RULES.growth && RULES.growth.insLimitPerYear) || 0.15;
+    var out = {};
+    for (var k in prev) { if (Object.prototype.hasOwnProperty.call(prev, k)) out[k] = prev[k]; }
+    out.year = y;
+    out.insMin = Math.ceil(prev.insMin * (1 + g) / 100) * 100;
+    out.insMax = Math.ceil(prev.insMax * (1 + g) / 100) * 100;
+    out.effective = '';
+    return out;
+  }
+
+  function payNum(id) {
+    var n = el(id);
+    if (!n) return 0;
+    var v = parseFloat(String(n.value).replace(/[^0-9.]/g, ''));
+    return isFinite(v) ? v : 0;
+  }
+
+  function payClone(o, gross) {
+    var c = {}, k;
+    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k]; }
+    c.gross = gross;
+    return c;
+  }
+
+  function payInsWage(gross, o, cfg) {
+    if (!o.insured) return 0;
+    var w = o.insSame ? gross : o.insWage;
+    if (!isFinite(w) || w <= 0) w = gross;
+    return Math.min(cfg.insMax, Math.max(cfg.insMin, w));
+  }
+
+  function payCompute(o, cfg) {
+    cfg = cfg || PAY;
+    var gross = o.gross;
+    var wage = payInsWage(gross, o, cfg);
+    var eeInsM = wage * cfg.eeRate;
+    var martyrsM = o.martyrs ? gross * cfg.martyrsRate : 0;
+    var healthEeM = o.health ? gross * cfg.healthEe : 0;
+    var erInsM = wage * cfg.erRate;
+    var healthErM = o.health ? Math.max((wage || gross) * cfg.healthEr, cfg.healthMin) : 0;
+
+    var annualGross = gross * 12 + o.bonus;
+    var eeInsY = eeInsM * 12;
+    var healthY = healthEeM * 12;
+    var beforePrem = annualGross - eeInsY - healthY;
+    var premCap = Math.max(0, Math.min(cfg.premCap, beforePrem * cfg.premCapRatio));
+    var prem = Math.min(Math.max(0, o.privateIns), premCap);
+    var exempt = o.disabled ? cfg.exemptDisabled : cfg.exempt;
+    var taxable = Math.max(0, Math.floor((beforePrem - prem - exempt) / 10) * 10);
+    var calc = incomeTax(taxable);
+    var annualTax = calc.total;
+    var monthlyTax = annualTax / 12;
+    var net = gross - eeInsM - martyrsM - healthEeM - monthlyTax;
+
+    var taxableNoBonus = Math.max(0, Math.floor((beforePrem - o.bonus - prem - exempt) / 10) * 10);
+    var taxNoBonus = incomeTax(taxableNoBonus).total;
+
+    return {
+      cfg: cfg, gross: gross, wage: wage, eeInsM: eeInsM, martyrsM: martyrsM, healthEeM: healthEeM,
+      monthlyTax: monthlyTax, net: net, annualGross: annualGross, eeInsY: eeInsY, healthY: healthY,
+      premCap: premCap, prem: prem, exempt: exempt, taxable: taxable, annualTax: annualTax,
+      erInsM: erInsM, healthErM: healthErM, erTotal: gross + erInsM + healthErM,
+      slices: calc.rows, bonusTax: annualTax - taxNoBonus
+    };
+  }
+
+  function paySolveGross(target, o, cfg) {
+    var lo = 0, hi = Math.max(2000, target * 3), mid, i, r;
+    for (i = 0; i < 90; i++) {
+      mid = (lo + hi) / 2;
+      r = payCompute(payClone(o, mid), cfg).net;
+      if (r < target) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function payFill(ul, rows) {
+    ul.innerHTML = '';
+    for (var i = 0; i < rows.length; i++) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span>' + rows[i][0] + '</span><b>' + rows[i][1] + '</b>';
+      ul.appendChild(li);
+    }
+  }
+
+  /* ---------- عناوين القواعد وسنة القواعد ---------- */
+  function payRefreshLabels() {
+    var ys = payYearKeys();
+    var sel = el('rulesYearSelect');
+    if (sel && ys.length) {
+      if (!sel.options.length) {
+        for (var i = 0; i < ys.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = String(ys[i]);
+          opt.textContent = 'سنة ' + ys[i];
+          sel.appendChild(opt);
+        }
+      }
+      sel.value = String(PAY.year);
+    }
+    var y1 = el('rulesYear'); if (y1) y1.textContent = PAY.year;
+    var y2 = el('eyebrowYear'); if (y2) y2.textContent = PAY.year;
+    var y3 = el('psYear'); if (y3) y3.textContent = PAY.year;
+    var line = el('rulesLine');
+    if (line) {
+      line.innerHTML = [
+        '<span>أجر الاشتراك من <b>' + fmt(PAY.insMin) + '</b> إلى <b>' + fmt(PAY.insMax) + '</b> جنيه</span>',
+        '<span>العامل <b>' + pct(PAY.eeRate * 100) + '</b></span>',
+        '<span>صاحب العمل <b>' + pct(PAY.erRate * 100) + '</b></span>',
+        '<span>صندوق الشهداء <b>' + pct(PAY.martyrsRate * 100) + '</b></span>',
+        '<span>صحي شامل: العامل <b>' + pct(PAY.healthEe * 100) + '</b></span>',
+        '<span>صحي شامل: صاحب العمل <b>' + pct(PAY.healthEr * 100) + '</b> (حد أدنى ' + fmt(PAY.healthMin) + ' جنيه)</span>'
+      ].join('');
+    }
+    var eff = el('rulesEffective');
+    if (eff) eff.textContent = PAY.effective || ('سارية من ١ يناير ' + PAY.year);
+    var rv = el('rulesReviewed');
+    if (rv) rv.textContent = RULES.reviewed || '';
+    var mw = el('rulesMinWage');
+    if (mw) {
+      if (PAY.minWage) { mw.hidden = false; mw.textContent = 'الحد الأدنى لأجور القطاع الخاص ' + fmt(PAY.minWage) + ' جنيه'; }
+      else mw.hidden = true;
+    }
+    var nextYear = el('rulesNextYear');
+    if (nextYear) {
+      var future = null;
+      for (var j = 0; j < ys.length; j++) { if (ys[j] > PAY.year) { future = ys[j]; break; } }
+      if (future) {
+        var f = payFlat(future);
+        nextYear.hidden = false;
+        nextYear.innerHTML = 'قواعد ' + future + ' جاهزة في نفس الملف: أجر الاشتراك ' + fmt(f.insMin) + '–' + fmt(f.insMax) +
+          ' جنيه، والعامل ' + pct(f.eeRate * 100) + ' وصاحب العمل ' + pct(f.erRate * 100) + '.';
+      } else {
+        nextYear.hidden = true;
+      }
+    }
+  }
+
+  function initRules() {
+    payUseYear(payDefaultYear());
+    var sel = el('rulesYearSelect');
+    if (sel) {
+      sel.addEventListener('change', function () {
+        payUseYear(Number(sel.value));
+        payRefreshLabels();
+        el('projWrap').hidden = true;
+        el('proj-note').hidden = true;
+        el('eos-result').classList.remove('show');
+        if (payRecalc) payRecalc();
+      });
+    }
+    payRefreshLabels();
+  }
+
+  function initPayroll() {
+    var form = el('payroll-form');
+    if (!form) return;
+    var mode = 'gross';
+    var bG = el('modeGross'), bN = el('modeNet');
+
+    function setMode(m) {
+      mode = m;
+      bG.classList.toggle('active', m === 'gross');
+      bN.classList.toggle('active', m === 'net');
+      bG.setAttribute('aria-selected', m === 'gross' ? 'true' : 'false');
+      bN.setAttribute('aria-selected', m === 'net' ? 'true' : 'false');
+      el('grossField').hidden = m !== 'gross';
+      el('netField').hidden = m !== 'net';
+      el('payroll-result').classList.remove('show');
+      el('payroll-err').classList.remove('show');
+    }
+    bG.addEventListener('click', function () { setMode('gross'); });
+    bN.addEventListener('click', function () { setMode('net'); });
+
+    function syncIns() {
+      var insured = el('insured').checked;
+      el('insWageWrap').hidden = !insured;
+      el('insWageField').hidden = !insured || el('insSame').checked;
+      el('payroll-result').classList.remove('show');
+    }
+    el('insured').addEventListener('change', syncIns);
+    el('insSame').addEventListener('change', syncIns);
+    syncIns();
+
+    function readOpts(gross) {
+      return {
+        gross: gross,
+        insured: el('insured').checked,
+        insSame: el('insSame').checked,
+        insWage: payNum('insWage'),
+        martyrs: el('martyrs').checked,
+        health: el('health').checked,
+        disabled: el('disabled').checked,
+        privateIns: payNum('privateIns'),
+        bonus: payNum('bonus')
+      };
+    }
+
+    function render(r, target) {
+      var o = r.opts, cfg = r.cfg;
+      if (mode === 'net') {
+        el('netOut').textContent = fmt2(Math.round(r.gross * 100) / 100);
+        el('netLabel').textContent = 'جنيه إجمالي شهري مطلوب مقابل صافي ' + fmt2(target) + ' ج.م';
+      } else {
+        el('netOut').textContent = fmt2(Math.round(r.net * 100) / 100);
+        el('netLabel').textContent = 'جنيه صافي شهري';
+      }
+
+      var rows = [];
+      rows.push(['إجمالي المرتب الشهري', fmt2(r.gross) + ' جنيه']);
+      if (o.insured) {
+        rows.push(['أجر الاشتراك التأميني', fmt2(r.wage) + ' جنيه' + (r.wage >= cfg.insMax ? ' (الحد الأقصى)' : '')]);
+        rows.push(['حصة العامل في التأمينات ' + pct(cfg.eeRate * 100), '− ' + fmt2(Math.round(r.eeInsM * 100) / 100) + ' جنيه']);
+      } else {
+        rows.push(['حصة العامل في التأمينات', 'لا ينطبق (غير مؤمّن عليه)']);
+      }
+      if (o.martyrs) rows.push(['صندوق الشهداء ' + pct(cfg.martyrsRate * 100), '− ' + fmt2(Math.round(r.martyrsM * 100) / 100) + ' جنيه']);
+      if (o.health) rows.push(['التأمين الصحي الشامل ' + pct(cfg.healthEe * 100), '− ' + fmt2(Math.round(r.healthEeM * 100) / 100) + ' جنيه']);
+      rows.push(['ضريبة كسب العمل الشهرية', '− ' + fmt2(Math.round(r.monthlyTax * 100) / 100) + ' جنيه']);
+      rows.push(['إجمالي الخصومات', '− ' + fmt2(Math.round((r.gross - r.net) * 100) / 100) + ' جنيه']);
+      rows.push(['<b>صافي المرتب الشهري</b>', '<b>' + fmt2(Math.round(r.net * 100) / 100) + ' جنيه</b>']);
+      payFill(el('payRows'), rows);
+
+      var erShare = r.erInsM + r.healthErM;
+      var stats = el('erStats');
+      stats.innerHTML = '';
+      var boxes = [
+        ['إجمالي الأجر', fmt2(Math.round(r.gross * 100) / 100), 'ج.م'],
+        ['حصة صاحب العمل', fmt2(Math.round(erShare * 100) / 100), 'ج.م'],
+        ['إجمالي التكلفة', fmt2(Math.round(r.erTotal * 100) / 100), 'ج.م']
+      ];
+      for (var bi = 0; bi < boxes.length; bi++) {
+        var box = document.createElement('div');
+        box.className = 'stat' + (bi === boxes.length - 1 ? ' stat-strong' : '');
+        box.innerHTML = '<span class="stat-label">' + boxes[bi][0] + '</span><b class="stat-val">' + boxes[bi][1] + ' <small>' + boxes[bi][2] + '</small></b>';
+        stats.appendChild(box);
+      }
+
+      var yr = [];
+      yr.push(['إجمالي الدخل السنوي' + (o.bonus > 0 ? ' (١٢ شهر + المكافأة)' : ''), fmt2(r.annualGross) + ' جنيه']);
+      if (o.insured) yr.push(['حصة العامل في التأمينات سنويًا', '− ' + fmt2(Math.round(r.eeInsY * 100) / 100) + ' جنيه']);
+      if (o.health) yr.push(['التأمين الصحي الشامل سنويًا', '− ' + fmt2(Math.round(r.healthY * 100) / 100) + ' جنيه']);
+      if (o.privateIns > 0) yr.push(['أقساط التأمين الخاص المخصومة', '− ' + fmt2(Math.round(r.prem * 100) / 100) + ' جنيه' + (r.prem < o.privateIns ? ' (الحد الأقصى)' : '')]);
+      yr.push(['الإعفاء الشخصي', '− ' + fmt2(r.exempt) + ' جنيه']);
+      yr.push(['الوعاء الخاضع للضريبة (مقرّب لأقرب ١٠ جنيهات أقل)', fmt2(r.taxable) + ' جنيه']);
+      yr.push(['الضريبة السنوية', fmt2(Math.round(r.annualTax * 100) / 100) + ' جنيه']);
+      yr.push(['الضريبة الشهرية (السنوية ÷ ١٢)', fmt2(Math.round(r.monthlyTax * 100) / 100) + ' جنيه']);
+      if (o.bonus > 0) yr.push(['منها ضريبة المكافأة', fmt2(Math.round(r.bonusTax * 100) / 100) + ' جنيه']);
+      if (r.annualGross > 0) yr.push(['النسبة الفعلية للضريبة من الدخل', pct((r.annualTax / r.annualGross) * 100)]);
+      payFill(el('yearRows'), yr);
+
+      var wrap = el('paySlicesWrap'), tb = el('paySlicesTable').querySelector('tbody');
+      tb.innerHTML = '';
+      if (r.slices.length) {
+        for (var i = 0; i < r.slices.length; i++) {
+          var s = r.slices[i];
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + fmt(s.from) + ' — ' + fmt(s.to) + '</td><td>' + pct(s.rate * 100) + '</td><td>' + fmt(s.amount) + '</td><td>' + fmt2(s.tax) + '</td>';
+          tb.appendChild(tr);
+        }
+        wrap.hidden = false;
+      } else {
+        wrap.hidden = true;
+      }
+
+      var notes = [];
+      notes.push('القواعد المطبقة: سنة ' + PAY.year + '.');
+      if (!o.insured) notes.push('غير مؤمّن عليه: مفيش خصم تأمينات، والضريبة بتتحسب على الإجمالي بعد الإعفاء بس.');
+      else if (r.wage >= cfg.insMax) notes.push('المرتب أعلى من الحد الأقصى لأجر الاشتراك (' + fmt(cfg.insMax) + ' جنيه)، فالتأمينات بتتحسب على الحد الأقصى بس والباقي ما عليهوش اشتراك إلزامي.');
+      if (o.privateIns > r.prem) notes.push('أقساط التأمين الخاص اتقصّرت على ' + fmt2(r.prem) + ' جنيه، لأن الحد الأقصى ١٥٪ من صافي الدخل أو ١٠٬٠٠٠ جنيه أيهما أقل.');
+      if (o.bonus > 0) notes.push('المكافأة اتضافت للدخل السنوي، وضريبتها محسوبة بشرائح المادة ٨ زي باقي الدخل.');
+      if (o.health) notes.push('اشتراك التأمين الصحي الشامل بيتطبق في محافظات النظام بس (بورسعيد، الإسماعيلية، السويس، جنوب سيناء، الأقصر، أسوان، والمنيا من يونيو ٢٠٢٦)، وبيحل محل شقي العلاج في نسب المرض وإصابات العمل جوه نسبة صاحب العمل.');
+      if (o.insured) {
+        notes.push('تكلفة صاحب العمل = الأجر + ' + pct(cfg.erRate * 100) + ' تأمينات من أجر الاشتراك' + (o.health ? ' + ' + pct(cfg.healthEr * 100) + ' تأمين صحي شامل' : '') + '.');
+      } else {
+        notes.push('غير مؤمّن عليه: مفيش حصة تأمينات على صاحب العمل، والتكلفة = الأجر' + (o.health ? ' + التأمين الصحي الشامل' : '') + '.');
+      }
+      notes.push('الضريبة الشهرية = السنوية ÷ ١٢. التسوية النهائية بتتم في الإقرار السنوي لو الأجر اتغير وسط السنة.');
+      el('payroll-note').innerHTML = '<strong>ملاحظات:</strong> ' + notes.join(' ');
+
+      el('payroll-result').classList.add('show');
+    }
+
+    function run() {
+      var err = el('payroll-err'), res = el('payroll-result');
+      err.classList.remove('show');
+      err.textContent = '';
+      res.classList.remove('show');
+
+      var target = 0, gross = 0, opts, r;
+      if (mode === 'net') {
+        target = payNum('netTarget');
+        if (!target || target <= 0) { err.textContent = 'اكتب الصافي المطلوب شهريًا بالأرقام.'; err.classList.add('show'); return; }
+        opts = readOpts(0);
+        gross = paySolveGross(target, opts, PAY);
+        if (!isFinite(gross) || gross <= 0) { err.textContent = 'مش قادر أحسب إجمالي مقابل الصافي ده. راجع الأرقام.'; err.classList.add('show'); return; }
+        gross = Math.round(gross * 100) / 100;
+      } else {
+        gross = payNum('grossPay');
+        if (!gross || gross <= 0) { err.textContent = 'اكتب إجمالي المرتب الشهري بالأرقام.'; err.classList.add('show'); return; }
+      }
+
+      opts = readOpts(gross);
+      r = payCompute(opts, PAY);
+      r.opts = opts;
+      payState = { opts: opts, gross: gross, mode: mode, year: PAY.year };
+      render(r, target);
+      el('projWrap').hidden = true;
+      el('proj-note').hidden = true;
+      el('eos-result').classList.remove('show');
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    payRecalc = run;
+    setMode('gross');
+
+    var printBtn = el('printBtn');
+    if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+  }
+
+  /* ---------- توقع خمس سنوات ---------- */
+  function initProj() {
+    var form = el('proj-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = el('proj-err'), wrap = el('projWrap'), note = el('proj-note');
+      err.classList.remove('show');
+      err.textContent = '';
+      wrap.hidden = true;
+      note.hidden = true;
+
+      var base = payState ? payState.gross : payNum('grossPay');
+      if (!base || base <= 0) { err.textContent = 'احسب المرتب الأول فوق، وبعدها التوقع هيبني على الإجمالي.'; err.classList.add('show'); return; }
+      var raise = payNum('raisePct');
+      if (!isFinite(raise) || raise < 0) raise = 0;
+      if (raise > 100) { err.textContent = 'نسبة العلاوة لازم تكون أقل من ١٠٠٪.'; err.classList.add('show'); return; }
+
+      var tb = el('projTable').querySelector('tbody');
+      tb.innerHTML = '';
+      var o = payState.opts;
+      var baseYear = payState.year || PAY.year;
+      var gross = base, cfg = payFlat(baseYear);
+      for (var i = 0; i < 5; i++) {
+        cfg = payProjFlat(baseYear, i, cfg);
+        var opt = payClone(o, gross);
+        opt.insSame = true;
+        opt.insWage = gross;
+        var r = payCompute(opt, cfg);
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + cfg.year + '</td><td>' + fmt(gross) + '</td><td>' + fmt(r.eeInsM) + '</td><td>' + fmt(r.monthlyTax) + '</td><td>' + fmt(r.net) + '</td><td>' + fmt(r.erTotal) + '</td>';
+        tb.appendChild(tr);
+        gross = gross * (1 + raise / 100);
+      }
+      wrap.hidden = false;
+      note.hidden = false;
+      note.innerHTML = '<strong>الأرقام شهريًا بالجنيه.</strong> السنوات اللي ليها قواعد محفوظة في الملف بتتاخد بأرقامها، والباقي بيكمل بزيادة ١٥٪ في حدود أجر الاشتراك (المادة ٥٣ من اللائحة). شرائح الضريبة ثابتة، وأي تعديل تشريعي جديد مش داخل في التوقع.';
+    });
+  }
+
+  /* ---------- مكافأة نهاية الخدمة — قانون العمل ١٤ لسنة ٢٠٢٥ ---------- */
+  function initEos() {
+    var form = el('eos-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = el('eos-err'), res = el('eos-result');
+      err.classList.remove('show');
+      err.textContent = '';
+      res.classList.remove('show');
+
+      var years = payNum('eosYears');
+      if (!years || years <= 0) { err.textContent = 'اكتب عدد سنوات الخدمة.'; err.classList.add('show'); return; }
+      var wage = payNum('eosWage');
+      if (!wage || wage <= 0) wage = payState ? payState.gross : payNum('grossPay');
+      if (!wage || wage <= 0) { err.textContent = 'اكتب آخر أجر شامل، أو احسب المرتب فوق الأول.'; err.classList.add('show'); return; }
+      var leave = payNum('eosLeave');
+      var uninsured = payNum('eosUninsured');
+      var reason = el('eosReason').value;
+
+      var totalYears = years + uninsured;
+      var firstFive = Math.min(totalYears, 5);
+      var rest = Math.max(0, totalYears - 5);
+      var baseGrat, formula;
+      if (reason === 'fixedterm') {
+        baseGrat = wage * totalYears;
+        formula = ['شهر × ' + fmt2(totalYears) + ' سنة', fmt2(Math.round(wage * totalYears * 100) / 100) + ' جنيه'];
+      } else if (reason === 'economic') {
+        baseGrat = wage * (firstFive + 1.5 * rest);
+        formula = null;
+      } else {
+        baseGrat = wage * (0.5 * firstFive + rest);
+        formula = null;
+      }
+      var leavePay = wage / 30 * leave;
+      var total = baseGrat + leavePay;
+
+      el('eosOut').textContent = fmt2(Math.round(total * 100) / 100);
+      var rows = [];
+      rows.push(['آخر أجر شامل شهري', fmt2(wage) + ' جنيه']);
+      rows.push(['سنوات الخدمة المحسوبة', fmt2(totalYears) + ' سنة' + (uninsured > 0 ? ' (منها ' + fmt2(uninsured) + ' غير مغطاة بالتأمين)' : '')]);
+      if (reason === 'fixedterm') {
+        rows.push(['شهر × ' + fmt2(totalYears) + ' سنة (م. ١٥٤)', fmt2(Math.round(wage * totalYears * 100) / 100) + ' جنيه']);
+      } else if (reason === 'economic') {
+        rows.push(['شهر × ' + fmt2(firstFive) + ' سنة (م. ٢٤١)', fmt2(Math.round(wage * firstFive * 100) / 100) + ' جنيه']);
+        if (rest > 0) rows.push(['شهر ونصف × ' + fmt2(rest) + ' سنة', fmt2(Math.round(wage * 1.5 * rest * 100) / 100) + ' جنيه']);
+      } else {
+        rows.push(['نصف شهر × ' + fmt2(firstFive) + ' سنة', fmt2(Math.round(wage * 0.5 * firstFive * 100) / 100) + ' جنيه']);
+        if (rest > 0) rows.push(['شهر × ' + fmt2(rest) + ' سنة', fmt2(Math.round(wage * rest * 100) / 100) + ' جنيه']);
+      }
+      if (leave > 0) rows.push(['رصيد الإجازات (' + fmt2(leave) + ' يوم)', fmt2(Math.round(leavePay * 100) / 100) + ' جنيه']);
+      rows.push(['<b>إجمالي المكافأة التقديرية</b>', '<b>' + fmt2(Math.round(total * 100) / 100) + ' جنيه</b>']);
+      payFill(el('eosRows'), rows);
+
+      var notes = [];
+      notes.push('الأساس: قانون العمل ١٤ لسنة ٢٠٢٥ (ساري من ١ سبتمبر ٢٠٢٥). المكافأة على آخر أجر بعنصريه الأساسي والمتغير، لا الأجر التأميني، وكسر السنة بيتحسب بنسبته.');
+      if (reason === 'fixedterm') notes.push('المادة ١٥٤: لو صاحب العمل هو اللي أنهى العقد محدد المدة، المكافأة أجر شهر عن كل سنة خدمة.');
+      if (reason === 'economic') notes.push('المادة ٢٤١: الإنهاء لأسباب اقتصادية — أجر شهر عن كل سنة من الخمس الأولى وشهر ونصف عن كل سنة بعدها. في قراءة تانية للعبارة إنها تعم كل إنهاء خدمة، فاحسبها احتياطيًا.');
+      if (reason === 'standard') notes.push('المادة ١٧٢: نصف شهر عن كل سنة من الخمس الأولى وشهر عن كل سنة بعدها، وتخص العمل بعد الستين أو سنوات ما قبل ١٨ اللي ملهاش حقوق تأمينية.');
+      if (reason === 'resign') notes.push('الاستقالة: قراءة المادة ٢٤١ إن المكافأة مش مستحقة بالاستقالة في العقد غير محدد المدة، إلا لو العقد أو اللائحة نصّت على أفضل من كده (المادة ٦). الرقم المعروض على أساس القاعدة العامة، راجعه على عقدك.');
+      if (reason === 'retire') notes.push('الإحالة للمعاش: المعاش مستقل عن المكافأة، واشتراك نظام المكافأة (١٪ من العامل و١٪ من صاحب العمل) بيمول مستحقات إضافية عند الهيئة.');
+      if (reason === 'dismiss') notes.push('الفصل: لو كان تعسفيًا، المحكمة بتحكم بتعويض إضافي فوق المكافأة. الرقم ده مش محسوب هنا.');
+      notes.push('المكافأة معفاة من الضريبة، والتعويضات النهائية ومستحقات التأمينات بتحددها المحكمة والهيئة.');
+      el('eos-note').innerHTML = '<strong>ملاحظات:</strong> ' + notes.join(' ');
+      res.classList.add('show');
+    });
+  }
+
   /* ---------- تثبيت التطبيق (PWA) ---------- */
   function initPWA() {
     if ('serviceWorker' in navigator) {
@@ -214,10 +718,10 @@
   } else {
     boot();
   }
-  function boot() { initSimplified(); initPenalty(); initIncome(); initProperty(); initStamp(); initLookup(); initPWA(); }
+  function boot() { initRules(); initSimplified(); initPenalty(); initIncome(); initProperty(); initStamp(); initPayroll(); initProj(); initEos(); initLookup(); initPWA(); }
 
   /* ---------- ضريبة الدخل: م.٨ و١٣ من قانون ٩١ لسنة ٢٠٠٥ (قانون ٧ لسنة ٢٠٢٤) ---------- */
-  var INCOME_COLS = [
+  var INCOME_COLS = (window.PAYROLL_RULES && window.PAYROLL_RULES.tax && window.PAYROLL_RULES.tax.bands) || [
     { limit: 600000, bands: [[40000, 0], [15000, 0.10], [15000, 0.15], [130000, 0.20], [200000, 0.225], [Infinity, 0.25]] },
     { limit: 700000, bands: [[55000, 0.10], [15000, 0.15], [130000, 0.20], [200000, 0.225], [Infinity, 0.25]] },
     { limit: 800000, bands: [[70000, 0.15], [130000, 0.20], [200000, 0.225], [Infinity, 0.25]] },
