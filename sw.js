@@ -1,7 +1,7 @@
-const CACHE = 'allam-tax-v13';
+const CACHE = 'allam-tax-v14';
 const PRECACHE = [
-  './', './index.html', './incometax.html', './property.html', './stamp.html', './simplified.html', './penalty.html', './guides.html', './contact.html', './sources.html',
-  './assets/style.css', './assets/fonts.css', './assets/app.js',
+  './', './index.html', './incometax.html', './property.html', './stamp.html', './simplified.html', './penalty.html', './payroll.html', './guides.html', './contact.html', './sources.html',
+  './assets/style.css', './assets/fonts.css', './assets/app.js', './assets/payroll-rules.js',
   './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
   './assets/fonts/tajawal-400-arabic.woff2', './assets/fonts/tajawal-400-latin.woff2',
   './assets/fonts/tajawal-500-arabic.woff2', './assets/fonts/tajawal-500-latin.woff2',

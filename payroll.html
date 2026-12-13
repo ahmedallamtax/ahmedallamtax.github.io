@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة المرتب — أحمد علام</title>
+<meta name="description" content="حاسبة المرتب في مصر: من الإجمالي للصافي ومن الصافي للإجمالي، بتأمينات أو من غيرها، بمكافأة أو من غيرها، مع تكلفة صاحب العمل وتوقع خمس سنوات ومكافأة نهاية الخدمة.">
+<meta name="theme-color" content="#0d2b45">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="canonical" href="https://ahmedallamtax.github.io/payroll.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أحمد علام — حاسبات ضريبية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة المرتب — أحمد علام">
+<meta property="og:description" content="حاسبة المرتب في مصر: من الإجمالي للصافي ومن الصافي للإجمالي، بتأمينات أو من غيرها، بمكافأة أو من غيرها، مع تكلفة صاحب العمل وتوقع خمس سنوات ومكافأة نهاية الخدمة.">
+<meta property="og:url" content="https://ahmedallamtax.github.io/payroll.html">
+<meta property="og:image" content="https://ahmedallamtax.github.io/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد علام — محاسب ضرائب — حاسبات ضريبية استرشادية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة المرتب — أحمد علام">
+<meta name="twitter:description" content="حاسبة المرتب في مصر: من الإجمالي للصافي ومن الصافي للإجمالي، مع التأمينات والمكافأة وتكلفة صاحب العمل.">
+<meta name="twitter:image" content="https://ahmedallamtax.github.io/assets/og-image.png">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <svg class="mono" viewBox="0 0 64 64" role="img" aria-label="شعار أحمد علام"><rect width="64" height="64" rx="14" fill="#0d2b45"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#b98b2f" stroke-width="1.2" opacity=".55"/><path d="M17 47 L26.5 19 L36 47" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47 L37.5 19 L47 47" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.6 37.5 H31.4" stroke="#c9a45c" stroke-width="2.2" stroke-linecap="round"/><path d="M32.6 37.5 H42.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="brand-text"><strong>أحمد علام</strong><small>محاسب ضرائب</small></span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./incometax.html">ضريبة الدخل</a>
+      <a href="./simplified.html">الضريبة المبسطة</a>
+      <a href="./penalty.html">مقابل التأخير</a>
+      <a href="./property.html">العقارية</a>
+      <a href="./stamp.html">الدمغة</a>
+      <a href="./payroll.html" aria-current="page">المرتب</a>
+      <a href="./guides.html">أدلة</a>
+      <a href="./contact.html">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">ضريبة الدخل ٩١/٢٠٠٥ · التأمينات ١٤٨/٢٠١٩ · قواعد سنة <span id="eyebrowYear">2026</span></span>
+    <h1>حاسبة المرتب</h1>
+    <p class="lead">من الإجمالي للصافي، ومن الصافي للإجمالي — بتأمينات أو من غيرها، بمكافأة أو من غيرها. مع تكلفة صاحب العمل، وتوقع خمس سنوات، ومكافأة نهاية الخدمة.</p>
+  </div>
+
+  <section class="block rules">
+    <div class="rules-head">
+      <h2>قواعد سنة <span id="rulesYear">2026</span></h2>
+      <label class="year-pick" for="rulesYearSelect">سنة القواعد
+        <select id="rulesYearSelect"></select>
+      </label>
+    </div>
+    <p class="rules-line" id="rulesLine"></p>
+    <p class="rules-meta">
+      <span class="badge" id="rulesEffective">سارية من ١ يناير ٢٠٢٦</span>
+      <span class="badge" id="rulesMinWage">الحد الأدنى لأجور القطاع الخاص ٧٬٠٠٠ جنيه</span>
+      <span class="badge">آخر مراجعة <span id="rulesReviewed">١٣ ديسمبر ٢٠٢٦</span></span>
+    </p>
+    <p class="note" id="rulesNextYear" hidden></p>
+    <p class="note">حدود أجر الاشتراك بتتغير أول يناير كل سنة: زيادة ١٥٪ لمدة سبع سنوات ثم بنسبة التضخم، ومقرّبة لأقرب ١٠٠ جنيه (المادة ٥٣ من اللائحة). والقواعد بتتبدّل لوحدها أول يناير: الصفحة بتفتح على سنة الجهاز، وتقدر تغيّرها من فوق لو بتعمل كشف سنة فاتت أو سنة جاية.</p>
+  </section>
+
+  <div class="seg" role="tablist" aria-label="اتجاه الحساب">
+    <button class="seg-btn active" id="modeGross" type="button" role="tab" aria-selected="true">من الإجمالي للصافي</button>
+    <button class="seg-btn" id="modeNet" type="button" role="tab" aria-selected="false">من الصافي للإجمالي</button>
+  </div>
+
+  <form class="calc form-card" id="payroll-form" novalidate>
+    <div class="field" id="grossField">
+      <label for="grossPay">إجمالي المرتب الشهري (جنيه)
+        <span class="hint">الأجر الشامل قبل أي خصم، زي ما هو مكتوب في العقد.</span>
+      </label>
+      <input type="number" id="grossPay" inputmode="numeric" min="0" step="100" placeholder="مثال: 20000" autocomplete="off">
+    </div>
+
+    <div class="field" id="netField" hidden>
+      <label for="netTarget">الصافي المطلوب شهريًا (جنيه)
+        <span class="hint">الحاسبة بتطلع الإجمالي اللي لازم يبقى في العقد عشان يوصلك الصافي ده بعد كل الخصومات.</span>
+      </label>
+      <input type="number" id="netTarget" inputmode="numeric" min="0" step="100" placeholder="مثال: 15000" autocomplete="off">
+    </div>
+
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="insured" checked><span>مؤمّن عليه بالتأمينات</span></label>
+      <label class="toggle"><input type="checkbox" id="martyrs" checked><span>صندوق الشهداء ٠٫٠٥٪</span></label>
+      <label class="toggle"><input type="checkbox" id="health"><span>التأمين الصحي الشامل</span></label>
+      <label class="toggle"><input type="checkbox" id="disabled"><span>إعاقة أو رعاية شخص ذي إعاقة</span></label>
+    </div>
+    <p class="mini">صندوق الشهداء بيتحسب على الإجمالي كله. الإعاقة بتزوّد الإعفاء الشخصي ٥٠٪ (قانون ١٠ لسنة ٢٠١٨) بشرط بطاقة الخدمات المتكاملة. التأمين الصحي الشامل بيتطبق في محافظات معينة بس، واشتراكه ١٪ من العامل و٤٪ من صاحب العمل بحد أدنى ٥٠ جنيهًا.</p>
+
+    <div id="insWageWrap">
+      <label class="toggle"><input type="checkbox" id="insSame" checked><span>أجر الاشتراك التأميني = الإجمالي</span></label>
+      <div class="field" id="insWageField" hidden>
+        <label for="insWage">أجر الاشتراك التأميني الشهري (جنيه)
+          <span class="hint">الجزء اللي بتتحسب عليه التأمينات، وبيتقصّر على ٢٧٠٠–١٦٧٠٠ جنيه. استخدمه لو في بدلات مستبعدة من أجر الاشتراك.</span>
+        </label>
+        <input type="number" id="insWage" inputmode="numeric" min="0" step="100" placeholder="مثال: 12000" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="privateIns">أقساط تأمين حياة أو صحي خاص سنويًا (جنيه)
+          <span class="hint">تُخصم بحد أقصى ١٥٪ من صافي الدخل أو ١٠٬٠٠٠ جنيه، أيهما أقل.</span>
+        </label>
+        <input type="number" id="privateIns" inputmode="numeric" min="0" step="100" placeholder="0" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="bonus">مكافأة أو أرباح سنوية إجمالية (جنيه)
+          <span class="hint">بتتضاف للدخل السنوي وبتتحسب عليها الضريبة بنفس شرائح المادة ٨.</span>
+        </label>
+        <input type="number" id="bonus" inputmode="numeric" min="0" step="1000" placeholder="0" autocomplete="off">
+      </div>
+    </div>
+
+    <button class="btn" type="submit">احسب المرتب</button>
+    <p class="err" id="payroll-err"></p>
+  </form>
+
+  <div class="payslip" id="payroll-result">
+    <div class="ps-head">
+      <div class="ps-brand">
+        <svg class="ps-mono" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0d2b45"/><path d="M17 47 L26.5 19 L36 47" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47 L37.5 19 L47 47" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>أحمد علام</strong><small>محاسب ضرائب — حاسبة المرتب <span id="psYear">2026</span></small></div>
+      </div>
+      <div class="ps-net">
+        <span class="ps-cap" id="netLabel">صافي المرتب الشهري</span>
+        <span class="ps-amount"><span id="netOut">—</span> <small>ج.م</small></span>
+      </div>
+    </div>
+
+    <div class="ps-body">
+      <h3 class="sub">الاستقطاعات الشهرية</h3>
+      <ul class="rows" id="payRows"></ul>
+
+      <h3 class="sub">تكلفة صاحب العمل شهريًا</h3>
+      <div class="stat-grid" id="erStats"></div>
+
+      <h3 class="sub">الدخل السنوي والضريبة</h3>
+      <ul class="rows" id="yearRows"></ul>
+
+      <div class="table-wrap" id="paySlicesWrap" hidden>
+        <table id="paySlicesTable">
+          <thead><tr><th>الشريحة السنوية</th><th>النسبة</th><th>المبلغ الخاضع</th><th>الضريبة</th></tr></thead>
+          <tbody></tbody>
+          <caption>المادة (٨) من قانون ٩١ لسنة ٢٠٠٥ كما استُبدلت بالقانون ٧ لسنة ٢٠٢٤، بعد الإعفاء الشخصي ٢٠ ألف جنيه (٣٠ ألفًا لذوي الإعاقة).</caption>
+        </table>
+      </div>
+
+      <p class="note" id="payroll-note"></p>
+      <button class="btn ghost no-print" id="printBtn" type="button">اطبع القسيمة</button>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>توقع خمس سنوات مع العلاوة</h2>
+    <form class="calc form-card" id="proj-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="raisePct">نسبة العلاوة السنوية المتوقعة (٪)
+            <span class="hint">بتتطبق على الإجمالي كل سنة. سيبها صفر لو مش عايز علاوة.</span>
+          </label>
+          <input type="number" id="raisePct" inputmode="decimal" min="0" max="100" step="0.5" value="10" autocomplete="off">
+        </div>
+      </div>
+      <button class="btn ghost" type="submit">حدّث التوقع</button>
+      <p class="err" id="proj-err"></p>
+      <div class="table-wrap" id="projWrap" hidden>
+        <table id="projTable">
+          <thead><tr><th>السنة</th><th>الإجمالي</th><th>تأمينات العامل</th><th>الضريبة</th><th>الصافي</th><th>تكلفة صاحب العمل</th></tr></thead>
+          <tbody></tbody>
+          <caption>الأرقام شهريًا بالجنيه. شرائح الضريبة ثابتة على القانون الحالي، وحدود أجر الاشتراك بتزيد ١٥٪ سنويًا ومقرّبة لأقرب ١٠٠ جنيه (المادة ٥٣ من اللائحة).</caption>
+        </table>
+      </div>
+      <p class="note" id="proj-note" hidden></p>
+    </form>
+  </section>
+
+  <section class="block">
+    <h2>مكافأة نهاية الخدمة</h2>
+    <form class="calc form-card" id="eos-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="eosYears">سنوات الخدمة
+            <span class="hint">عدد السنوات الكاملة لدى صاحب العمل.</span>
+          </label>
+          <input type="number" id="eosYears" inputmode="numeric" min="0" step="0.5" placeholder="مثال: 8" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="eosWage">آخر أجر شامل شهري (جنيه)
+            <span class="hint">سيبه فاضي وهيتاخد من الإجمالي اللي فوق.</span>
+          </label>
+          <input type="number" id="eosWage" inputmode="numeric" min="0" step="100" placeholder="اختياري" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="eosLeave">رصيد إجازات لم يُستخدم (يوم)
+            <span class="hint">بيتصرف بأجر اليوم = الأجر الشامل ÷ ٣٠.</span>
+          </label>
+          <input type="number" id="eosLeave" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="eosUninsured">سنوات غير مغطاة بالتأمين (قبل ١٨ أو بعد ٦٠)
+            <span class="hint">المادة ١٢٦ بتحسب لها مكافأة على آخر أجر.</span>
+          </label>
+          <input type="number" id="eosUninsured" inputmode="numeric" min="0" step="0.5" placeholder="0" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="eosReason">سبب انتهاء الخدمة</label>
+        <select id="eosReason">
+          <option value="standard">قاعدة عامة: نهاية خدمة أو إحالة للمعاش (م. ١٧٢)</option>
+          <option value="fixedterm">صاحب العمل أنهى عقد محدد المدة (م. ١٥٤)</option>
+          <option value="economic">إنهاء لأسباب اقتصادية (م. ٢٤١)</option>
+          <option value="resign">استقالة</option>
+          <option value="dismiss">فصل</option>
+        </select>
+      </div>
+      <button class="btn ghost" type="submit">احسب المكافأة</button>
+      <p class="err" id="eos-err"></p>
+      <div class="result" id="eos-result">
+        <div class="amount"><span id="eosOut">—</span> <small>جنيه مكافأة تقديرية</small></div>
+        <ul class="rows" id="eosRows"></ul>
+        <p class="note" id="eos-note"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="block">
+    <h2>طريقة الحساب</h2>
+    <ol class="steps">
+      <li><b>أجر الاشتراك:</b> الأجر الفعلي بعد استبعاد البدلات المستبعدة، ولا يقل عن ٢٧٠٠ ولا يزيد على ١٦٧٠٠ جنيه في ٢٠٢٦.</li>
+      <li><b>تأمينات العامل:</b> ١١٪ من أجر الاشتراك، وتُخصم من المرتب قبل حساب الضريبة.</li>
+      <li><b>الدخل السنوي:</b> (الإجمالي × ١٢) + المكافأة السنوية، ويُخصم منه تأمينات العامل والاشتراك الصحي.</li>
+      <li><b>الوعاء الخاضع:</b> بعد أقساط التأمين الخاص (بحدها) وبعد الإعفاء الشخصي، ومقرّب لأقرب ١٠ جنيهات أقل.</li>
+      <li><b>الضريبة:</b> بجدول المادة ٨، والشهرية = السنوية ÷ ١٢.</li>
+      <li><b>الصافي:</b> الإجمالي − التأمينات − صندوق الشهداء − الاشتراك الصحي − الضريبة الشهرية.</li>
+    </ol>
+    <p class="src">في وضع «من الصافي للإجمالي» الحاسبة بتعكس نفس الخطوات بالتكرار لحد ما توصل للصافي المطلوب، فبترجع الإجمالي اللي لازم يبقى في العقد.</p>
+  </section>
+
+  <section class="block">
+    <h2>القواعد والمصادر</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>البند</th><th>القاعدة</th><th>الأساس</th></tr></thead>
+        <tbody>
+          <tr><td>ضريبة كسب العمل</td><td>الوعاء السنوي بعد التأمينات والإعفاء، بشرائح من ٠٪ حتى ٢٧٫٥٪، والضريبة الشهرية = السنوية ÷ ١٢</td><td>م. ٨ و١٣ — قانون ٩١ لسنة ٢٠٠٥ معدّلًا بالقانون ٧ لسنة ٢٠٢٤</td></tr>
+          <tr><td>الإعفاء الشخصي</td><td>٢٠٬٠٠٠ جنيه سنويًا، و٣٠٬٠٠٠ لذوي الإعاقة ومن يرعاهم</td><td>م. ١٣/١ — قانون ٩١ لسنة ٢٠٠٥ · م. ٢٣ — قانون ١٠ لسنة ٢٠١٨</td></tr>
+          <tr><td>التأمينات</td><td>العامل ١١٪ وصاحب العمل ١٨٫٧٥٪ من أجر الاشتراك (٢٧٠٠–١٦٧٠٠ جنيه في ٢٠٢٦)</td><td>قانون ١٤٨ لسنة ٢٠١٩ · إعلان الهيئة القومية للتأمين الاجتماعي ٣٠ نوفمبر ٢٠٢٥</td></tr>
+          <tr><td>صندوق الشهداء</td><td>٠٫٠٥٪ من إجمالي المرتب، يتحملها العامل، ومش بتتخصم من وعاء الضريبة</td><td>م. ٨ — قانون ١٦ لسنة ٢٠١٨ معدّلًا بالقانون ٤ لسنة ٢٠٢١</td></tr>
+          <tr><td>التأمين الصحي الشامل</td><td>العامل ١٪ من الإجمالي، وصاحب العمل ٤٪ من أجر الاشتراك بحد أدنى ٥٠ جنيهًا شهريًا</td><td>قانون ٢ لسنة ٢٠١٨ · هيئة التأمين الصحي الشامل</td></tr>
+          <tr><td>أقساط التأمين الخاص</td><td>تُخصم بحد أقصى ١٥٪ من صافي الدخل أو ١٠٬٠٠٠ جنيه، أيهما أقل</td><td>م. ١٣/٤ — قانون ٩١ لسنة ٢٠٠٥</td></tr>
+          <tr><td>مكافأة نهاية الخدمة</td><td>حسب سبب الإنهاء: نصف شهر عن كل سنة من الخمس الأولى وشهر بعدها (م. ١٧٢)، أو شهر لكل سنة لو صاحب العمل أنهى عقد محدد المدة (م. ١٥٤)، أو شهر × ٥ + شهر ونصف بعدها في الإنهاء الاقتصادي (م. ٢٤١) — على آخر أجر شامل</td><td>قانون العمل ١٤ لسنة ٢٠٢٥ (ساري من ١ سبتمبر ٢٠٢٥)</td></tr><tr><td>الحد الأدنى للأجور</td><td>٧٬٠٠٠ جنيه في ٢٠٢٦، و٨٬٥٠٠ جنيه من يناير ٢٠٢٧، مع علاوة دورية سنوية لا تقل عن ٣٪ وبحد أدنى ٣٥٠ جنيهًا</td><td>قرارات المجلس القومي للأجور</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">المصادر: <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" target="_blank" rel="noopener">الهيئة القومية للتأمين الاجتماعي — رفع حدي أجر الاشتراك من يناير ٢٠٢٦</a> · <a href="https://uhia.gov.eg/%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9/" target="_blank" rel="noopener">هيئة التأمين الصحي الشامل — الأسئلة الشائعة عن الاشتراكات</a> · <a href="https://www.eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" target="_blank" rel="noopener">قانون ١٥١ لسنة ٢٠٢٦</a> · <a href="https://lawegypt.net/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%a7%d9%84%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d8%b1%d9%82%d9%85-12-%d9%84%d8%b3%d9%86%d8%a9-2003-2/" target="_blank" rel="noopener">قانون العمل ١٤ لسنة ٢٠٢٥ (م. ١٥٤ و١٧٢ و٢٤١)</a> · <a href="https://www.egy2day.com/%d8%a3%d8%ac%d8%b1-%d8%a7%d9%84%d8%a7%d8%b4%d8%aa%d8%b1%d8%a7%d9%83-%d8%a7%d9%84%d8%aa%d8%a3%d9%85%d9%8a%d9%86%d9%8a-2027-%d8%a7%d9%84%d8%ad%d8%af-%d8%a7%d9%84%d8%a3%d8%af%d9%86%d9%89-3200-%d9%88/" target="_blank" rel="noopener">حدود أجر الاشتراك ٢٠٢٧ (رسالة الهيئة ٢٩ نوفمبر ٢٠٢٦)</a>. آخر مراجعة: ١٣ ديسمبر ٢٠٢٦.</p>
+  </section>
+
+  <section class="block">
+    <h2>اللي الحاسبة مش بتحسبه</h2>
+    <ul class="plain">
+      <li><b>البدلات المستبعدة من أجر الاشتراك</b> (بدل انتقال وسفر وسكن وملبس وسيارة). لو مرتبك فيه بدلات زي دي، اكتب أجر الاشتراك لوحده في الخانة المخصصة.</li>
+      <li><b>الحكومة والقطاع العام والأجهزة ذات الموازنة الخاصة</b> — ليهم قواعد وعلاوات خاصة، والنسب هنا للقطاع الخاص.</li>
+      <li><b>الأجانب غير المقيمين وأصحاب المعاشات والعاملين تحت ١٨ أو فوق سن المعاش.</b></li>
+      <li><b>تسوية نهاية السنة:</b> الحاسبة بتفترض إن المرتب ثابت طول السنة. أي تغيير في الأجر أو بدلات أو مكافآت وسط السنة بيحتاج إعادة حساب في التسوية.</li>
+      <li><b>الضرائب الأخرى</b> (القيمة المضافة، الدمغة على المرتبات في الجهات الحكومية) والاستقطاعات الاتفاقية (جزاءات، سلف، تأمين طبي خاص اختياري).</li>
+      <li><b>مكافأة نهاية الخدمة</b> أرقام استرشادية، والتعويض عن الفصل التعسفي تحدده المحكمة، ومستحقات التأمينات بيحددها الهيئة.</li>
+    </ul>
+    <p class="note"><strong>تنبيه:</strong> النتيجة استرشادية وليست قسيمة راتب ولا إقرارًا ضريبيًا. كشوف المرتبات الملزمة لازم تراجعها على قانون السنة نفسها ونظام الشركة.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disc">النتائج استرشادية وليست إقرارًا ضريبيًا ولا فتوى، ولسنا مصلحة الضرائب المصرية. راجع النص الرسمي أو مستشارك قبل التقديم.</p>
+    <p>آخر مراجعة للمحتوى والمصادر: ١٣ ديسمبر ٢٠٢٦ · <a href="./sources.html">المصادر والمراجع</a> · <a href="./contact.html">تواصل</a> · <a href="https://www.linkedin.com/in/ahmed-allam-174876434/" target="_blank" rel="noopener noreferrer">لينكدإن</a></p>
+  </div>
+</footer>
+<script src="./assets/payroll-rules.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>
