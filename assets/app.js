@@ -27,7 +27,7 @@
 
   function bandFor(turnover) {
     for (var i = 0; i < BANDS.length; i++) {
-      if (turnover < BANDS[i].upTo) return BANDS[i];
+      if (turnover <= BANDS[i].upTo) return BANDS[i];
     }
     return null;
   }
