@@ -1,4 +1,4 @@
-const CACHE = 'allam-tax-v14';
+const CACHE = 'allam-tax-v15';
 const PRECACHE = [
   './', './index.html', './incometax.html', './property.html', './stamp.html', './simplified.html', './penalty.html', './payroll.html', './guides.html', './contact.html', './sources.html',
   './assets/style.css', './assets/fonts.css', './assets/app.js', './assets/payroll-rules.js',
